@@ -1,0 +1,31 @@
+name: HD images everywhere
+on:
+  push:
+    paths: ['.github/workflows/hd.yml']
+permissions:
+  contents: write
+jobs:
+  hd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          hd={'img-04':'photo-1522071820081-009f0129c71c','img-11':'photo-1524178232363-1fb2b075b655','img-12':'photo-1488521787991-ed7bbaae773c','img-16':'photo-1497366216548-37526070297c','img-10':'photo-1522202176988-66273c2fd55f','img-15':'photo-1552664730-d307ca884978','img-20':'photo-1517245386807-bb43f82c33c4'}
+          for p in pathlib.Path('.').rglob('*'):
+              if p.suffix.lower() in ('.html','.js','.css','.json') and '.git' not in p.parts:
+                  s=p.read_text(errors='ignore'); o=s
+                  for k,v in hd.items():
+                      for ext in ('.jpg','.jpeg','.png','.webp'):
+                          s=s.replace('assets/images/'+k+ext,'https://images.unsplash.com/'+v+'?auto=format&fit=crop&w=2400&q=90')
+                          s=s.replace('images/'+k+ext,'https://images.unsplash.com/'+v+'?auto=format&fit=crop&w=2400&q=90')
+                  if s!=o: p.write_text(s); print('updated',p)
+          PY
+          grep -R "images.unsplash" -n --include='*.js' --include='*.html' . | head -20 || true
+          rm -rf .github/workflows/hd.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git status --short
+          git commit -m "HD images in JS and HTML" || echo nothing
+          git push
