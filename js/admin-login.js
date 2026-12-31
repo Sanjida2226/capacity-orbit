@@ -41,7 +41,7 @@
   }
   function addDocsCredentials() {
     if (document.getElementById('adminDocsCredentials')) return;
-    var el = Array.from(document.querySelectorAll('p,li,div')).find(function (n) {
+    var el = Array.from(document.querySelectorAll('p')).find(function (n) {
       return n.textContent.indexOf('Demo login for judges') > -1;
     });
     if (!el) return;
