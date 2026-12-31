@@ -1,30 +1,38 @@
-# Capacity Orbit Frontend Ready
+# Capacity Orbit
 
-Beautiful clean HD frontend for https://capacity-orbit.web.app
+Connecting Resources. Creating Opportunities.
+Give what you have. Get what you need.
 
-## Run in VS Code
-1. Open this folder in VS Code.
-2. Right click `index.html` > Open with Live Server. Or double click index.html.
+Domain C — SDG 17, target 17.16 only.
+Team: Demo Leader, Demo Member 1, Demo Member 2.
 
-## Connect backend
-Open `js/firebase-frontend.js` and paste the real `firebaseConfig` from Firebase Console > Project settings > Your apps.
-Backend collections: `users`, `organisations`, `posts`, `requests`, `notifications`.
-Auth: Firebase Auth email/password + Google (enable in Firebase Console).
+Zero-money three-way resource swap circle for SME (main user), University and NGO partners. Youth browse internship/training opportunities free.
 
-## Deploy to Firebase Hosting
-```
-npm install -g firebase-tools
-firebase login
-firebase deploy --only hosting
-```
-This updates capacity-orbit.web.app. Do not change Firestore rules from frontend code.
+Resources: Internship Slot, Seminar Hall, Staff Training, Audience Reach, Mentor.
+Demo cities: Dhaka, Chattogram, Sylhet. All organisations are fictional, simulated demo data labelled.
 
-## Files
-- index.html - all pages (Home, Partners, Have/Need, Circle Finder, Docs, Login, Dashboard)
-- css/style.css - main design
-- css/clean.css - clean HD polish, easy to edit
-- js/main.js - demo matching / circle logic
-- js/firebase-frontend.js - backend connection
-- assets/images/ - logo and photos
+## Live
+https://capacity-orbit.web.app
 
-Team: Rohit (Leader), Khairun, Sanjida. SEU CS Spark 2026, Domain C, SDG 17.
+## Run
+Open index.html, or deploy with Firebase Hosting:
+firebase deploy
+Public folder contains index.html.
+
+## Backend
+Firebase Auth (Email/Password + Google), Firestore, Hosting.
+Collections: users, organisations, posts, requests, notifications, admins.
+Firestore rules in firestore.rules.txt.
+Matching runs in frontend JavaScript reading Firestore. No Cloud Functions, Storage, or separate API.
+
+## Demo login
+demo@capacityorbit.example / demo1234
+
+## Match score
+Category 40, Location 20, Date 15, Verification 15, Reliability 10. Circle score = minimum of three match scores. Design weights, not a trained model.
+
+## Limitations
+Simulated demo organisations/data. Delivery, trust rating and impact analytics are demo/limited. Admin verification needs admins/{uid} document created by project owner.
+
+## AI disclosure
+Generative AI tools were used for design, code assistance and documentation drafting. Team reviewed and selected final content. Simulated data is labelled in the app and docs.
