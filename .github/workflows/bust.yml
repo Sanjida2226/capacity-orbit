@@ -1,0 +1,31 @@
+name: Bust cache
+on:
+  push:
+    paths: ['.github/workflows/bust.yml']
+permissions:
+  contents: write
+jobs:
+  bust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib, re
+          # Version the clean stylesheet so browsers fetch the new design
+          for p in pathlib.Path('.').rglob('*.html'):
+              s=p.read_text(errors='ignore')
+              s=s.replace('css/clean.css','css/clean.css?v=clean3')
+              p.write_text(s)
+          # Version page fragments loaded by JavaScript
+          for p in pathlib.Path('.').rglob('*.js'):
+              s=p.read_text(errors='ignore'); o=s
+              s=re.sub(r"(\.html)(['\"])", r"\1?v=clean3\2", s)
+              if s!=o: p.write_text(s); print('updated',p)
+          PY
+          rm -rf .github/workflows/bust.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git status --short
+          git commit -m "Serve clean design fresh (cache version)" || echo nothing
+          git push
