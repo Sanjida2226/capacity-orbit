@@ -1,0 +1,35 @@
+name: Fix admin Docs credentials
+on:
+  push:
+    paths:
+      - '.github/workflows/admin-docs-fix.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show admin credentials in Docs Setup and README
+        run: |
+          python3 - <<'PY'
+          import os
+          path = 'js/admin-login.js'
+          text = open(path).read()
+          text = text.replace(
+              "return n.children.length === 0 && n.textContent.indexOf('Demo login for judges') > -1;",
+              "return n.textContent.indexOf('Demo login for judges') > -1;")
+          open(path, 'w').write(text)
+          readme = open('README.md').read()
+          if 'admin@capacityorbit.example' not in readme:
+              readme += '\n\nAdmin login for judges: admin@capacityorbit.example / admin1234 (Demo Admin; recognised by an admins/{uid} document in Firestore).\n'
+              open('README.md', 'w').write(readme)
+          os.remove('.github/workflows/admin-docs-fix.yml')
+          PY
+      - name: Commit Docs fix
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Show admin credentials in Docs Setup and README'
+          git push
