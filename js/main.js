@@ -2,10 +2,10 @@
 "use strict";
 var RESOURCES=["Internship slot","Computer lab / facility","Staff training","Promotion & content","Mentor","Equipment sharing","Digital skills training"];
 var ORGS=[
- {id:"ds",name:"Demo Softworks",type:"SME",loc:"Dhaka",have:"Internship slot",need:"Staff training",verified:true,reliability:9.0,date:"2027-01-10",match:92,color:"#14277e",initials:"DS",img:"assets/images/img-04.jpg",alt:"Software team collaborating around laptops in a bright office (illustrative demo photo)"},
- {id:"scu",name:"Sample City University",type:"University",loc:"Dhaka",have:"Computer lab / facility",need:"Internship slot",verified:true,reliability:9.0,date:"2027-01-16",match:90,color:"#5b2ee5",initials:"SC",img:"assets/images/img-11.jpg",alt:"University students in a tiered seminar hall (illustrative demo photo)"},
- {id:"ecf",name:"Example Care Foundation",type:"NGO",loc:"Dhaka",have:"Staff training",need:"Computer lab / facility",verified:true,reliability:8.0,date:"2027-01-22",match:89,color:"#0a1f6e",initials:"EC",img:"assets/images/img-12.jpg",alt:"Community volunteers joining hands in a care programme (illustrative demo photo)"},
- {id:"mock",name:"Mock Crafts Ltd",type:"SME",loc:"Chattogram",have:"Mentor",need:"Staff training",verified:false,reliability:6.4,date:"2027-01-14",match:74,color:"#6d00c2",initials:"MC",img:"assets/images/img-20.jpg",alt:"Makers working in a small craft workshop (illustrative demo photo)"},
+ {id:"ds",name:"Demo Softworks",type:"SME",loc:"Dhaka",have:"Internship slot",need:"Staff training",verified:true,reliability:9.0,date:"2027-01-10",match:92,color:"#14277e",initials:"DS",img:"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2400&q=90",alt:"Software team collaborating around laptops in a bright office (illustrative demo photo)"},
+ {id:"scu",name:"Sample City University",type:"University",loc:"Dhaka",have:"Computer lab / facility",need:"Internship slot",verified:true,reliability:9.0,date:"2027-01-16",match:90,color:"#5b2ee5",initials:"SC",img:"https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=2400&q=90",alt:"University students in a tiered seminar hall (illustrative demo photo)"},
+ {id:"ecf",name:"Example Care Foundation",type:"NGO",loc:"Dhaka",have:"Staff training",need:"Computer lab / facility",verified:true,reliability:8.0,date:"2027-01-22",match:89,color:"#0a1f6e",initials:"EC",img:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2400&q=90",alt:"Community volunteers joining hands in a care programme (illustrative demo photo)"},
+ {id:"mock",name:"Mock Crafts Ltd",type:"SME",loc:"Chattogram",have:"Mentor",need:"Staff training",verified:false,reliability:6.4,date:"2027-01-14",match:74,color:"#6d00c2",initials:"MC",img:"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=2400&q=90",alt:"Makers working in a small craft workshop (illustrative demo photo)"},
  {id:"trade",name:"Demo Trade Link Ltd",type:"SME",loc:"Sylhet",have:"Promotion & content",need:"Mentor",verified:true,reliability:8.8,date:"2027-01-15",match:88,color:"#6d00c2",initials:"DT",img:"assets/images/img-09.jpg",alt:"SME team presenting to a customer audience (illustrative demo photo)"},
  {id:"startup",name:"Sample Startup Studio",type:"Startup",loc:"Dhaka",have:"Equipment sharing",need:"Digital skills training",verified:true,reliability:8.4,date:"2027-01-13",match:86,color:"#14277e",initials:"SS",img:"assets/images/img-03.jpg",alt:"Startup team meeting around a table with laptops (illustrative demo photo)"},
  {id:"creator",name:"Example Creator Collective",type:"Content Creator",loc:"Dhaka",have:"Promotion & content",need:"Equipment sharing",verified:true,reliability:8.6,date:"2027-01-18",match:87,color:"#8a00e6",initials:"CC",img:"assets/images/img-01.png",alt:"Content creators filming and editing together (illustrative demo photo)"},
@@ -127,7 +127,7 @@ var CAT_META={
   "Computer lab / facility":{img:"assets/images/img-07.jpg",color:"#5b2ee5",icon:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'},
   "Staff training":{img:"assets/images/img-08.jpg",color:"#0a1f6e",icon:'<path d="M12 4 2 9l10 5 10-5-10-5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/>'},
   "Promotion & content":{img:"assets/images/img-09.jpg",color:"#6d00c2",icon:'<path d="m4 11 14-6v14L4 13v-2zM7 13v6a2 2 0 0 0 4 0v-4.5"/>'},
-  "Mentor":{img:"assets/images/img-10.jpg",color:"#6d00c2",icon:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'},
+  "Mentor":{img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=2400&q=90",color:"#6d00c2",icon:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'},
   "Equipment sharing":{img:"assets/images/img-14.jpg",color:"#14277e",icon:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'},
   "Digital skills training":{img:"assets/images/img-18.jpg",color:"#0a1f6e",icon:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="m8 9-2 2 2 2M16 9l2 2-2 2M13 8l-2 6"/>'}
 };
@@ -211,7 +211,7 @@ function renderBoard(){
       +'<div class="exchange">'
 
       +'<div class="side have"><div class="lbl">● HAVE — CAN GIVE</div><div class="res">'+esc(o.have)+'</div><div class="sub">Available '+fmtDate(o.date)+' (simulated)</div></div>'
-      +'<div class="bridge" aria-hidden="true"><span class="orb"><img src="assets/images/img-12.jpg" alt="" loading="lazy"></span></div>'
+      +'<div class="bridge" aria-hidden="true"><span class="orb"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2400&q=90" alt="" loading="lazy"></span></div>'
       +'<div class="side need"><div class="lbl">● NEED — LOOKING FOR</div><div class="res">'+esc(o.need)+'</div><div class="sub">Reliability '+o.reliability.toFixed(1)+' / 10 (demo)</div></div>'
       +'</div></article>';
   }).join("")
@@ -778,7 +778,7 @@ $("listingForm").addEventListener("submit",function(e){
   var existing=ORGS.filter(function(o){return o.name.toLowerCase()===currentUser.org.toLowerCase()})[0];
   if(existing){existing.have=have;existing.need=need;existing.loc=city;existing.date=date}
   else{
-    var imgByType={"SME":"assets/images/img-04.jpg","University":"assets/images/img-11.jpg","NGO":"assets/images/img-12.jpg","Startup":"assets/images/img-03.jpg","Content Creator":"assets/images/img-01.png","Individual / User":"assets/images/img-18.jpg"};
+    var imgByType={"SME":"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2400&q=90","University":"https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=2400&q=90","NGO":"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2400&q=90","Startup":"assets/images/img-03.jpg","Content Creator":"assets/images/img-01.png","Individual / User":"assets/images/img-18.jpg"};
     ORGS.push({id:"user-"+Date.now(),name:currentUser.org,type:currentUser.type,loc:city,have:have,need:need,verified:false,reliability:5.0,date:date,match:50,color:"#56009c",initials:initialsOf(currentUser.org),img:imgByType[currentUser.type]||"assets/images/img-03.jpg",alt:"Illustrative demo photo for a newly listed organisation"});
   }
   renderPartners();renderBoard();refreshBoardSummaries();renderDashboard();
