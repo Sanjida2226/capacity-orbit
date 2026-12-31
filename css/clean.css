@@ -23,3 +23,6 @@ p{line-height:1.7}
 [class*=demo-banner],[class*=top-banner],[class*=announcement]{display:none!important}
 nav[class*=bottom],.bottom-nav{backdrop-filter:blur(14px);background:rgba(255,255,255,.88)!important}
 @media(max-width:700px){.hero{padding:48px 0 40px!important}section{padding-top:44px;padding-bottom:44px}}
+
+/* Extra clean-up: hide clutter, keep one clear action */
+.trust,.hero-demo-label{display:none!important}.sub{font-size:1.15rem!important;line-height:1.65!important;max-width:56ch}.hero-art,.hero-media{border-radius:24px!important;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}.hero-art img,.hero-media img{object-fit:cover!important;aspect-ratio:16/9;width:100%}[class*=banner]{display:none!important}
