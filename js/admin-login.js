@@ -41,9 +41,9 @@
   }
   function addDocsCredentials() {
     if (document.getElementById('adminDocsCredentials')) return;
-    var el = Array.from(document.querySelectorAll('p')).find(function (n) {
-      return n.textContent.indexOf('Demo login for judges') > -1;
-    });
+    var el = Array.from(document.querySelectorAll('p,li,div,section,article,span'))
+      .filter(function (n) { return n.textContent.indexOf('Demo login for judges') > -1; })
+      .sort(function (a, b) { return a.textContent.length - b.textContent.length; })[0];
     if (!el) return;
     var p = document.createElement('p');
     p.id = 'adminDocsCredentials';
