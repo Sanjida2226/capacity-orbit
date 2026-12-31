@@ -36,3 +36,13 @@ Simulated demo organisations/data. Delivery, trust rating and impact analytics a
 
 ## AI disclosure
 Generative AI tools were used for design, code assistance and documentation drafting. Team reviewed and selected final content. Simulated data is labelled in the app and docs.
+
+
+## Project structure
+
+- `index.html` - home page
+- `login.html`, `partners.html`, `have-need.html`, `circle-finder.html`, `docs.html` - page files (each opens its section)
+- `css/style.css` - site styles
+- `js/app.js` - app logic
+- `js/firebase.js` - Firebase browser setup
+- `firestore.rules` - Firestore security rules
