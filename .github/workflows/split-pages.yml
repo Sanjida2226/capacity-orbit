@@ -1,0 +1,54 @@
+name: Split pages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/split-pages.yml']
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Split the site into page files
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          # Keep index.html exactly as the home page so the live site stays safe.
+          home = open('index.html', encoding='utf-8').read()
+          pages = {
+              'login.html': ('login', 'Login and registration'),
+              'partners.html': ('partners', 'Partner organisations'),
+              'have-need.html': ('have-need', 'Have / Need board'),
+              'circle-finder.html': ('circle-finder', 'Circle Finder'),
+              'docs.html': ('docs', 'Docs, scoring and disclosures'),
+          }
+          for filename, (route, label) in pages.items():
+              # Each page file opens the same app, just on its own section.
+              note = '<!-- ' + label + ' page. It shares the home page shell and opens on #' + route + '. -->\n'
+              jump = "<script>/* Open this page on its section. */ if (!location.hash) history.replaceState(null, '', '#" + route + "');</script>\n"
+              page = home.replace('<head>', '<head>\n' + note + jump, 1)
+              open(filename, 'w', encoding='utf-8').write(page)
+          # Give the scripts the plain names the project structure expects.
+          def copy_with_note(src, dst, note):
+              if os.path.exists(src):
+                  body = open(src, encoding='utf-8').read()
+                  open(dst, 'w', encoding='utf-8').write(note + '\n' + body)
+          copy_with_note('js/main.js', 'js/app.js', '/* Capacity Orbit app logic: pages, matching and forms. */')
+          copy_with_note('js/firebase-frontend.js', 'js/firebase.js', '/* Firebase setup for the browser: auth and Firestore. */')
+          # A short map in the README helps the next person find things fast.
+          readme = open('README.md', encoding='utf-8').read() if os.path.exists('README.md') else '# Capacity Orbit\n'
+          if '## Project structure' not in readme:
+              readme += '\n\n## Project structure\n\n- `index.html` - home page\n- `login.html`, `partners.html`, `have-need.html`, `circle-finder.html`, `docs.html` - page files (each opens its section)\n- `css/style.css` - site styles\n- `js/app.js` - app logic\n- `js/firebase.js` - Firebase browser setup\n- `firestore.rules` - Firestore security rules\n'
+              open('README.md', 'w', encoding='utf-8').write(readme)
+          # This tidy-up only needs to run once.
+          os.remove('.github/workflows/split-pages.yml')
+          print('pages ready')
+          PY
+      - name: Commit the split
+        run: |
+          git config user.name 'Sanjida2226'
+          git config user.email 'isratj121006@gmail.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Split site into page files and tidy structure'
+          git push
