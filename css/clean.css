@@ -1,0 +1,25 @@
+/* Capacity Orbit - clean polish layer
+   Simple, readable tweaks on top of the original design. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{image-rendering:auto}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.45),transparent 60%),linear-gradient(135deg,#050b2e,#071a4d 55%,#0a2a6b)!important;padding:72px 0 56px!important}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.2rem)!important;line-height:1.05!important;letter-spacing:-.02em;max-width:16ch}
+.hero-sub{font-size:1.15rem!important;line-height:1.65!important;max-width:56ch;opacity:.92}
+.hero-proof,.hero-note{display:none!important}
+.hero .btn,.btn-primary{border-radius:999px!important;padding:16px 34px!important;font-weight:700!important;box-shadow:0 12px 30px rgba(124,58,237,.35);transition:transform .2s,box-shadow .2s}
+.hero .btn:hover,.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(124,58,237,.45)}
+.hero-slider img,.feature-card img,.card img{object-fit:cover!important;width:100%}
+.hero-slider{border-radius:24px!important;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.hero-slider img{aspect-ratio:16/9}
+.proof-strip{backdrop-filter:blur(8px);border-radius:20px!important}
+section{padding-top:64px;padding-bottom:64px}
+.feature-card,.card,article{border-radius:20px!important}
+.feature-card{box-shadow:0 10px 34px rgba(7,26,77,.08);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(7,26,77,.14)}
+.feature-card img{aspect-ratio:16/10}
+h2{letter-spacing:-.015em}
+p{line-height:1.7}
+[class*=demo-banner],[class*=top-banner],[class*=announcement]{display:none!important}
+nav[class*=bottom],.bottom-nav{backdrop-filter:blur(14px);background:rgba(255,255,255,.88)!important}
+@media(max-width:700px){.hero{padding:48px 0 40px!important}section{padding-top:44px;padding-bottom:44px}}
