@@ -46,3 +46,6 @@ Generative AI tools were used for design, code assistance and documentation draf
 - `js/app.js` - app logic
 - `js/firebase.js` - Firebase browser setup
 - `firestore.rules` - Firestore security rules
+
+
+Admin login for judges: admin@capacityorbit.example / admin1234 (Demo Admin; recognised by an admins/{uid} document in Firestore).

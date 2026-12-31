@@ -42,7 +42,7 @@
   function addDocsCredentials() {
     if (document.getElementById('adminDocsCredentials')) return;
     var el = Array.from(document.querySelectorAll('p,li,div')).find(function (n) {
-      return n.children.length === 0 && n.textContent.indexOf('Demo login for judges') > -1;
+      return n.textContent.indexOf('Demo login for judges') > -1;
     });
     if (!el) return;
     var p = document.createElement('p');
