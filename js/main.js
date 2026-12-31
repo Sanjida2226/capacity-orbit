@@ -1,15 +1,14 @@
 (function(){
 "use strict";
-var RESOURCES=["Internship slot","Computer lab / facility","Staff training","Promotion & content","Mentor","Equipment sharing","Digital skills training"];
+var RESOURCES=["Internship slot","Seminar hall","Staff training","Audience reach","Mentor"];
 var ORGS=[
  {id:"ds",name:"Demo Softworks",type:"SME",loc:"Dhaka",have:"Internship slot",need:"Staff training",verified:true,reliability:9.0,date:"2027-01-10",match:92,color:"#14277e",initials:"DS",img:"assets/images/img-04.jpg",alt:"Software team collaborating around laptops in a bright office (illustrative demo photo)"},
- {id:"scu",name:"Sample City University",type:"University",loc:"Dhaka",have:"Computer lab / facility",need:"Internship slot",verified:true,reliability:9.0,date:"2027-01-16",match:90,color:"#5b2ee5",initials:"SC",img:"assets/images/img-11.jpg",alt:"University students in a tiered seminar hall (illustrative demo photo)"},
- {id:"ecf",name:"Example Care Foundation",type:"NGO",loc:"Dhaka",have:"Staff training",need:"Computer lab / facility",verified:true,reliability:8.0,date:"2027-01-22",match:89,color:"#0a1f6e",initials:"EC",img:"assets/images/img-12.jpg",alt:"Community volunteers joining hands in a care programme (illustrative demo photo)"},
- {id:"mock",name:"Mock Crafts Ltd",type:"SME",loc:"Chattogram",have:"Mentor",need:"Staff training",verified:false,reliability:6.4,date:"2027-01-14",match:74,color:"#6d00c2",initials:"MC",img:"assets/images/img-20.jpg",alt:"Makers working in a small craft workshop (illustrative demo photo)"},
- {id:"trade",name:"Demo Trade Link Ltd",type:"SME",loc:"Sylhet",have:"Promotion & content",need:"Mentor",verified:true,reliability:8.8,date:"2027-01-15",match:88,color:"#6d00c2",initials:"DT",img:"assets/images/img-09.jpg",alt:"SME team presenting to a customer audience (illustrative demo photo)"},
- {id:"startup",name:"Sample Startup Studio",type:"Startup",loc:"Dhaka",have:"Equipment sharing",need:"Digital skills training",verified:true,reliability:8.4,date:"2027-01-13",match:86,color:"#14277e",initials:"SS",img:"assets/images/img-03.jpg",alt:"Startup team meeting around a table with laptops (illustrative demo photo)"},
- {id:"creator",name:"Example Creator Collective",type:"Content Creator",loc:"Dhaka",have:"Promotion & content",need:"Equipment sharing",verified:true,reliability:8.6,date:"2027-01-18",match:87,color:"#8a00e6",initials:"CC",img:"assets/images/img-01.png",alt:"Content creators filming and editing together (illustrative demo photo)"},
- {id:"youth",name:"Example Youth Network",type:"NGO",loc:"Sylhet",have:"Digital skills training",need:"Promotion & content",verified:false,reliability:6.9,date:"2027-01-20",match:71,color:"#0a1f6e",initials:"EY",img:"assets/images/img-18.jpg",alt:"Young people taking part in a group training session (illustrative demo photo)"}
+ {id:"scu",name:"Sample City University",type:"University",loc:"Dhaka",have:"Seminar hall",need:"Internship slot",verified:true,reliability:9.0,date:"2027-01-16",match:90,color:"#5b2ee5",initials:"SC",img:"assets/images/img-11.jpg",alt:"University students in a tiered seminar hall (illustrative demo photo)"},
+ {id:"ecf",name:"Example Care Foundation",type:"NGO",loc:"Dhaka",have:"Staff training",need:"Seminar hall",verified:true,reliability:8.0,date:"2027-01-22",match:89,color:"#0a1f6e",initials:"EC",img:"assets/images/img-12.jpg",alt:"Community volunteers joining hands in a care programme (illustrative demo photo)"},
+ {id:"mock",name:"Mock Crafts Ltd",type:"SME",loc:"Chattogram",have:"Internship slot",need:"Staff training",verified:false,reliability:6.4,date:"2027-01-14",match:74,color:"#6d00c2",initials:"MC",img:"assets/images/img-20.jpg",alt:"Makers working in a small craft workshop (illustrative demo photo)"},
+ {id:"trade",name:"Demo Trade Link Ltd",type:"SME",loc:"Sylhet",have:"Audience reach",need:"Mentor",verified:true,reliability:8.8,date:"2027-01-15",match:88,color:"#6d00c2",initials:"DT",img:"assets/images/img-09.jpg",alt:"SME team presenting to a customer audience (illustrative demo photo)"},
+ {id:"startup",name:"Sample Startup Studio",type:"SME",loc:"Dhaka",have:"Mentor",need:"Staff training",verified:true,reliability:8.4,date:"2027-01-13",match:86,color:"#14277e",initials:"SS",img:"assets/images/img-03.jpg",alt:"Startup team meeting around a table with laptops (illustrative demo photo)"},
+ {id:"youth",name:"Example Youth Network",type:"NGO",loc:"Sylhet",have:"Staff training",need:"Audience reach",verified:false,reliability:6.9,date:"2027-01-20",match:71,color:"#0a1f6e",initials:"EY",img:"assets/images/img-18.jpg",alt:"Young people taking part in a group training session (illustrative demo photo)"}
 ];
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -46,7 +45,6 @@ function showPage(page){
     var el=$("page-"+p);
     el.classList.toggle("show",p===page);
     el.setAttribute("aria-hidden",p===page?"false":"true");
-    if("inert" in el)el.inert=p!==page;
   });
   document.querySelectorAll("[data-nav]").forEach(function(a){
     var on=a.getAttribute("data-nav")===page;
@@ -124,13 +122,60 @@ $("storyCards").innerHTML=ORGS.slice(0,3).map(function(o){
 
 var CAT_META={
   "Internship slot":{img:"assets/images/img-06.jpg",color:"#14277e",icon:'<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/>'},
-  "Computer lab / facility":{img:"assets/images/img-07.jpg",color:"#5b2ee5",icon:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'},
+  "Seminar hall":{img:"assets/images/img-07.jpg",color:"#5b2ee5",icon:'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/>'},
   "Staff training":{img:"assets/images/img-08.jpg",color:"#0a1f6e",icon:'<path d="M12 4 2 9l10 5 10-5-10-5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/>'},
-  "Promotion & content":{img:"assets/images/img-09.jpg",color:"#6d00c2",icon:'<path d="m4 11 14-6v14L4 13v-2zM7 13v6a2 2 0 0 0 4 0v-4.5"/>'},
-  "Mentor":{img:"assets/images/img-10.jpg",color:"#6d00c2",icon:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'},
-  "Equipment sharing":{img:"assets/images/img-14.jpg",color:"#14277e",icon:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'},
-  "Digital skills training":{img:"assets/images/img-18.jpg",color:"#0a1f6e",icon:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="m8 9-2 2 2 2M16 9l2 2-2 2M13 8l-2 6"/>'}
+  "Audience reach":{img:"assets/images/img-09.jpg",color:"#6d00c2",icon:'<path d="m4 11 14-6v14L4 13v-2zM7 13v6a2 2 0 0 0 4 0v-4.5"/>'},
+
+  "Mentor":{img:"assets/images/img-10.jpg",color:"#6d00c2",icon:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'}
 };
+if($("catGrid"))$("catGrid").innerHTML=RESOURCES.map(function(r){
+  var h=ORGS.filter(function(o){return o.have===r}).length;
+  var n=ORGS.filter(function(o){return o.need===r}).length;
+  var m=CAT_META[r];
+  return '<button type="button" class="cat-card" data-cat="'+esc(r)+'" aria-label="See partners for '+esc(r)+'">'
+    +'<span class="ph"><img src="'+m.img+'" alt="'+esc(r)+' — illustrative demo photo" loading="lazy"></span>'
+    +'<span class="cat-body"><h3>'+esc(r)+'</h3>'
+    +'<span class="counts"><span class="h">'+h+' HAVE</span><span class="n">'+n+' NEED</span></span>'
+    +'<span class="go">See partners →</span></span></button>';
+}).join("");
+if($("catGrid"))$("catGrid").querySelectorAll("[data-cat]").forEach(function(b){
+  b.addEventListener("click",function(){
+    $("pResource").value=b.getAttribute("data-cat");
+    renderPartners();
+
+    goToPage("partners");
+    toast("Showing partners for <b>"+esc(b.getAttribute("data-cat"))+"</b>");
+  });
+});
+
+function fmtTaka(v){return "৳"+Number(v).toLocaleString("en-IN")}
+
+function runCalc(){
+  if(!$("calcMonthly"))return;
+  var monthly=+$("calcMonthly").value,months=+$("calcMonths").value,total=monthly*months;
+  $("calcMonthlyOut").textContent=fmtTaka(monthly)+" / month";
+  $("calcMonthsOut").textContent=months+(months===1?" month":" months");
+  $("calcBuy").textContent=fmtTaka(total);
+  $("calcKeep").textContent=fmtTaka(total);
+
+  $("calcKeepNote").textContent="over "+months+(months===1?" month":" months")+" — and your partners get what they need too";
+}
+if($("calcMonthly"))$("calcMonthly").addEventListener("input",runCalc);
+if($("calcMonths"))$("calcMonths").addEventListener("input",runCalc);
+runCalc();
+
+if($("faqList"))$("faqList").querySelectorAll(".faq-item > button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var item=btn.parentElement,wasOpen=item.classList.contains("open");
+    $("faqList").querySelectorAll(".faq-item").forEach(function(it){
+      it.classList.remove("open");
+      it.querySelector("button").setAttribute("aria-expanded","false");
+    });
+    if(!wasOpen){item.classList.add("open");btn.setAttribute("aria-expanded","true")}
+  });
+
+});
+
 function fillResources(sel,withAll){
   sel.innerHTML=(withAll?'<option value="">All resources</option>':"")
     +RESOURCES.map(function(r){return '<option>'+r+'</option>'}).join("");
@@ -166,10 +211,10 @@ function renderPartners(){
     if(sort==="name")return a.name.localeCompare(b.name);
     return b.match-a.match;
   });
-  $("pCount").innerHTML="Showing <b>"+list.length+"</b> of <b>"+ORGS.length+"</b> demo organisations";
+  $("pCount").innerHTML="Showing <b>"+list.length+"</b> of <b>7</b> demo organisations";
   $("partnerGrid").innerHTML=list.length?list.map(partnerCard).join("")
     :'<div class="empty"><span class="icon-tile img-ico empty-ico" aria-hidden="true"><img src="assets/images/img-13.jpg" alt="" loading="lazy"></span>'
-     +'<h3>No partners match those filters</h3><p>No demo partner fits that combination yet. Try a different resource or city — or clear everything and browse all eight demo organisations. Browsing is free, no login needed.</p>'
+     +'<h3>No partners match those filters</h3><p>No SME, university or NGO demo partner fits that combination yet. Try a different resource or city — or clear everything and browse all seven demo organisations. Browsing is free, no login needed.</p>'
      +'<button class="btn btn-primary" id="clearFilters">Clear Filters</button></div>';
   var cf=$("clearFilters");
   if(cf)cf.addEventListener("click",function(){
@@ -200,7 +245,7 @@ function renderBoard(){
     var hay=(o.name+" "+o.type+" "+o.loc+" "+o.have+" "+o.need).toLowerCase();
     return (!q||hay.indexOf(q)>-1)&&(!res||o.have===res||o.need===res)&&(!loc||o.loc===loc)&&(!type||o.type===type);
   });
-  $("bCount").innerHTML="Showing <b>"+list.length+"</b> of <b>"+ORGS.length+"</b> demo organisations";
+  $("bCount").innerHTML="Showing <b>"+list.length+"</b> of <b>7</b> demo organisations";
 
   $("boardList").innerHTML=list.length?list.map(function(o){
     return '<article class="board-row"><div class="org">'
@@ -215,7 +260,7 @@ function renderBoard(){
       +'<div class="side need"><div class="lbl">● NEED — LOOKING FOR</div><div class="res">'+esc(o.need)+'</div><div class="sub">Reliability '+o.reliability.toFixed(1)+' / 10 (demo)</div></div>'
       +'</div></article>';
   }).join("")
-  :'<div class="empty"><span class="icon-tile img-ico empty-ico" aria-hidden="true"><img src="assets/images/img-13.jpg" alt="" loading="lazy"></span><h3>No Have / Need listings match</h3><p>No demo organisation has posted that combination yet. Clear a filter to see the full board — or post your own Have / Need after demo login.</p><button class="btn btn-primary" id="clearBoard">Clear Filters</button></div>';
+  :'<div class="empty"><span class="icon-tile img-ico empty-ico" aria-hidden="true"><img src="assets/images/img-13.jpg" alt="" loading="lazy"></span><h3>No Have / Need listings match</h3><p>No demo SME, university or NGO has posted that combination yet. Clear a filter to see the full board — or post your own Have / Need after demo login.</p><button class="btn btn-primary" id="clearBoard">Clear Filters</button></div>';
   var cb=$("clearBoard");
 
   if(cb)cb.addEventListener("click",function(){$("bResource").value="";$("bLocation").value="";$("bType").value="";if($("bSearch"))$("bSearch").value="";syncBoardChips();renderBoard()});
@@ -296,16 +341,7 @@ function closeProfile(){
   if(lastOpener)lastOpener.focus();
 }
 $("modalBack").addEventListener("click",function(e){if(e.target===this)closeProfile()});
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape")closeProfile();
-  if(e.key==="Tab"&&$("modalBack").classList.contains("open")){
-    var f=$("modalCard").querySelectorAll("button,input,select,textarea,a[href]");
-    if(!f.length)return;
-    var first=f[0],last=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-  }
-});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeProfile()});
 
 
 function datePoints(diffDays){
@@ -360,7 +396,7 @@ function nodeCard(node,role,gives,gets,isYou){
 }
 
 function arrowRow(resource,from,to){
-  return '<div class="arrow-row"><span class="arr" aria-hidden="true"><img src="assets/images/img-03.jpg" alt="" loading="lazy"></span>'
+  return '<div class="arrow-row"><span class="arr"><img src="assets/images/img-03.jpg" alt="" loading="lazy"></span>'
     +esc(resource)+' <span>· '+esc(from)+' → '+esc(to)+'</span></div>';
 }
 function bdRow(label,pts,max){
@@ -386,7 +422,7 @@ function renderCircle(){
     +nodeCard(c,"Partner C",c.have,c.need,false)
     +arrowRow(c.have,c.name,u.name)
     +'</div>'
-    +'<div class="score-flex"><div class="ring" role="img" aria-label="Match score '+r.score+' out of 100">'
+    +'<div class="score-flex"><div class="ring" role="img" aria-label="Match score '+r.score+' percent">'
     +'<svg width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="54" fill="none" stroke="#e6e0f5" stroke-width="13"/>'
     +'<circle cx="64" cy="64" r="54" fill="none" stroke="#6d00c2" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+filled+' '+circ+'"/></svg>'
     +'<div class="val"><div><b>'+r.score+'%</b><br><span>MATCH SCORE</span></div></div></div>'
@@ -398,7 +434,7 @@ function renderCircle(){
     +bdRow("Reliability",r.avg.reliability,10)
     +'</div></div>'
     +'<div class="why"><b>Why this circle works:</b> '+esc(b.name)+' needs exactly what you have ('+esc(u.have.toLowerCase())+'), '+esc(c.name)+' needs what '+esc(b.name)+' has ('+esc(b.have.toLowerCase())+'), and '+esc(c.name)+' can give you the '+esc(u.need.toLowerCase())+' you need. Each handover is scored and the circle shows the average. Location and date compare giver with receiver; verification and reliability belong to the giver.</div>'
-    +'<div class="booking-field"><label>BOOKING WINDOW (SIMULATED)</label><div style="font-weight:700;line-height:1.6">Earliest start, when all three are available: '+esc(fmtDate([u.date,b.date,c.date].sort()[2]))+' · You '+esc(fmtDate(u.date))+' · Partner B '+esc(fmtDate(b.date))+' · Partner C '+esc(fmtDate(c.date))+'<br><span style="color:var(--muted);font-weight:600">All three partners confirm the final exchange dates after accepting.</span></div></div>'
+    +'<div class="booking-field"><label>BOOKING WINDOW (SIMULATED)</label><div style="font-weight:700;line-height:1.6">Start from '+esc(fmtDate(u.date))+' · Partners available '+esc(fmtDate(b.date))+' and '+esc(fmtDate(c.date))+'<br><span style="color:var(--muted);font-weight:600">All three partners confirm the final exchange dates after accepting.</span></div></div>'
     +'<div class="success-box" id="finderSuccess"></div>'
     +'<div class="result-actions"><button class="btn btn-primary" id="sendRequest">Send Partnership Request</button>'
     +(currentCircles.length>1?'<button class="btn btn-outline" id="tryAnother">Try Another Circle ('+(currentCircles.length-1)+' more)</button>':"")
@@ -413,7 +449,7 @@ function renderCircle(){
       return;
     }
     var s=$("finderSuccess");
-    recordRequest("3-way circle: "+u.name+" → "+b.name+" → "+c.name,"Give "+u.have+" · Get "+u.need+" · Match "+r.score+"/100 · From "+fmtDate(u.date)+" (simulated)","pending");
+    recordRequest("3-way circle: "+u.name+" → "+b.name+" → "+c.name,"Give "+u.have+" · Get "+u.need+" · Match "+r.score+"% · From "+fmtDate(u.date)+" (simulated)","pending");
     s.innerHTML="<b>Simulated request sent!</b> "+esc(b.name)+" and "+esc(c.name)+" would now review this circle and accept the exchange dates. After the exchange, each side confirms delivery in the dashboard. Nothing was actually sent — all organisations here are fictional demo data.";
     s.classList.add("show");
     this.disabled=true;this.textContent="Request Sent ✓";
@@ -435,12 +471,11 @@ function renderNoMatch(user){
   $("retryExample").addEventListener("click",function(){applyPreset("default");runSearch(true)});
 }
 function readUser(){
-  var name=$("fName").value.trim()||"Your Organisation";
-  var known=ORGS.filter(function(o){return o.name.toLowerCase()===name.toLowerCase()})[0];
   return {
-    name:name,type:$("fType").value,loc:$("fLocation").value,
+    name:$("fName").value.trim()||"Your Organisation",
+    type:$("fType").value,loc:$("fLocation").value,
     have:$("fHave").value,need:$("fNeed").value,date:$("fDate").value,
-    verified:known?known.verified:false,reliability:known?known.reliability:5.0
+    verified:true,reliability:9.0
   };
 }
 function runSearch(withLoading){
@@ -472,8 +507,8 @@ function runSearch(withLoading){
 $("finderForm").addEventListener("submit",function(e){e.preventDefault();runSearch(true)});
 var PRESETS={
   "default":{name:"Demo Softworks",type:"SME",loc:"Dhaka",have:"Internship slot",need:"Staff training",date:"2027-01-10"},
-  "alt":{name:"Example Care Foundation",type:"NGO",loc:"Dhaka",have:"Staff training",need:"Computer lab / facility",date:"2027-01-22"},
-  "none":{name:"Sample Startup Studio",type:"Startup",loc:"Dhaka",have:"Mentor",need:"Computer lab / facility",date:"2027-01-13"}
+  "alt":{name:"Example Care Foundation",type:"NGO",loc:"Dhaka",have:"Staff training",need:"Seminar hall",date:"2027-01-22"},
+  "none":{name:"Sample Startup Studio",type:"SME",loc:"Dhaka",have:"Mentor",need:"Seminar hall",date:"2027-01-13"}
 };
 function applyPreset(key){
   var p=PRESETS[key];if(!p)return;
@@ -511,13 +546,107 @@ $("finderTopSearch").addEventListener("submit",function(e){
 
 var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function(){
+  if(!$("mqPartners")||!$("mqResources"))return;
+  var partnerItems=ORGS.map(function(o){
+    return '<span class="mq-item"><span class="ava"><img src="'+o.img+'" alt="'+esc(o.alt)+'" loading="lazy"></span>'+esc(o.name)+'<small>'+esc(o.type)+' · '+esc(o.loc)+'</small></span>';
+  }).join("");
+
+  var resItems=RESOURCES.concat(["Dhaka","Chattogram","Sylhet"]).map(function(r){
+    var m=CAT_META[r];
+    var dot=m?m.color:"#14277e";
+    var label=m?r+" partners":"Partners in "+r;
+    return '<span class="mq-item"><span class="rdot" style="background:'+dot+'"></span>'+esc(label)+'</span>';
+  }).join("");
+  $("mqPartners").innerHTML=partnerItems+partnerItems;
+  $("mqResources").innerHTML=resItems+resItems;
+})();
+document.querySelectorAll("[data-go-resource]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var r=b.getAttribute("data-go-resource");
+    if(RESOURCES.indexOf(r)>-1){$("pResource").value=r;$("pLocation").value=""}
+    else{$("pLocation").value=r;$("pResource").value=""}
+    renderPartners();goToPage("partners");
+    toast("Showing <b>"+esc(r)+"</b> partners (simulated demo data)");
+  });
+});
+(function(){
+  var box=$("storyCarousel");if(!box)return;
+  var slides=box.querySelectorAll(".car-slide"),segs=box.querySelectorAll(".car-seg"),idx=0,timer=null;
+  function show(n){
+    idx=(n+slides.length)%slides.length;
+    slides.forEach(function(sl,i){sl.classList.toggle("active",i===idx);sl.setAttribute("aria-hidden",i===idx?"false":"true")});
+    segs.forEach(function(sg,i){
+      var fill=sg.querySelector(".fill");
+      fill.classList.remove("run");fill.style.width=i<idx?"100%":"0";
+      if(i===idx&&!RM){void fill.offsetWidth;fill.classList.add("run")}
+
+      if(i===idx&&RM){fill.style.width="100%"}
+    });
+  }
+  function play(){if(RM)return;clearTimeout(timer);timer=setTimeout(function(){show(idx+1);play()},5200)}
+  function pause(){clearTimeout(timer);box.classList.add("paused")}
+  function resume(){box.classList.remove("paused");show(idx);play()}
+  $("carPrev").addEventListener("click",function(){show(idx-1);play()});
+  $("carNext").addEventListener("click",function(){show(idx+1);play()});
+  segs.forEach(function(sg){sg.addEventListener("click",function(){show(+sg.getAttribute("data-slide"));play()})});
+  box.addEventListener("mouseenter",pause);box.addEventListener("mouseleave",resume);
+  box.addEventListener("focusin",pause);box.addEventListener("focusout",resume);
+  show(0);play();
+})();
+(function(){
+  var acc=$("launchAcc"),grid=$("dotGrid");if(!acc||!grid)return;
+  var dots="";for(var i=0;i<30;i++)dots+="<i></i>";
+  grid.insertAdjacentHTML("beforeend",dots);
+  var cells=grid.querySelectorAll("i");
+  var path=[2,7,6,11,16,17,22,27,26];
+  var chunks=[[0],[0,1,2],[0,1,2,3],[0,1,2,3,4,5],[0,1,2,3,4,5,6,7,8]];
+  var items=acc.querySelectorAll(".launch-item"),idx=0,timer=null,userTookOver=false,visible=false;
+
+  function open(n){
+    idx=n;
+    items.forEach(function(it,i){
+      it.classList.toggle("open",i===n);
+      it.querySelector("button").setAttribute("aria-expanded",i===n?"true":"false");
+    });
+    cells.forEach(function(c){c.className=""});
+    chunks[n].forEach(function(pi,k){cells[path[pi]].className="lit"+(k%2?" blue":"")});
+  }
+  function play(){
+    if(RM||userTookOver||!visible)return;
+    clearTimeout(timer);
+    timer=setTimeout(function(){open((idx+1)%items.length);play()},3000);
+  }
+
+  items.forEach(function(it,i){
+    it.querySelector("button").addEventListener("click",function(){
+      userTookOver=true;clearTimeout(timer);open(i);
+    });
+  });
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      visible=es[0].isIntersecting;
+      if(visible)play();else clearTimeout(timer);
+    },{threshold:.25}).observe(acc);
+  }else{visible=true;play()}
+  open(0);
+
+})();
+(function(){
   document.documentElement.classList.add("js-anim");
-  [".sec-head",".story",".cta"].forEach(function(sel){
+  [".sec-head",".trio .card",".cat-card",".story",".cmp",".trust-item",".feed",".faq-item",".benefit",".tile",".calc",".cta"].forEach(function(sel){
     document.querySelectorAll("#page-home "+sel).forEach(function(el,i){
       if(!el.hasAttribute("data-reveal")){el.setAttribute("data-reveal","up");el.style.setProperty("--d",((i%4)*0.09)+"s")}
     });
 
   });
+  var st=$("statementText");
+  if(st){
+    st.innerHTML=st.innerHTML.replace(/>([^<]+)</g,function(m,t){
+      return ">"+t.split(/(\s+)/).map(function(w){return w.trim()?'<span class="w">'+w+"</span>":w}).join("")+"<";
+
+    });
+    st.querySelectorAll(".w").forEach(function(w,i){w.style.transitionDelay=(i*0.055)+"s"});
+  }
   function countUp(el){
     var target=+el.getAttribute("data-count"),suffix=el.getAttribute("data-suffix")||"";
     if(RM){el.textContent=target+suffix;return}
@@ -533,6 +662,8 @@ var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").
   var revealEls=document.querySelectorAll("[data-reveal]");
   if(!("IntersectionObserver" in window)||RM){
     revealEls.forEach(function(el){el.classList.add("in")});
+    if(st)st.classList.add("in");
+    var sc=$("statementScribble");if(sc)sc.classList.add("in");
     document.querySelectorAll("[data-count]").forEach(countUp);
 
     return;
@@ -547,6 +678,8 @@ var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").
     });
   },{threshold:.1,rootMargin:"0px 0px 18% 0px"});
   revealEls.forEach(function(el){io.observe(el)});
+  if(st)io.observe(st);
+  var sc2=$("statementScribble");if(sc2)io.observe(sc2);
   document.querySelectorAll(".stats-band [data-count]").forEach(function(el){
     new IntersectionObserver(function(es,o){if(es[0].isIntersecting){countUp(el);o.disconnect()}},{threshold:.4}).observe(el);
   });
@@ -668,10 +801,10 @@ var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").
 var currentUser=null;
 var pendingAfterLogin=null;
 var demoRequests=[
-  {title:"3-way circle: Demo Softworks → Sample City University → Example Care Foundation",detail:"Give Internship slot · Get Staff training · Match 92/100 · From 10 Jan 2027 (simulated)",status:"confirmed"},
-  {title:"Exchange with Demo Trade Link Ltd (SME)",detail:"You offer Mentor · You receive Promotion & content · Booking date 15 Jan 2027 (simulated)",status:"pending"}
+  {title:"3-way circle: Demo Softworks → Sample City University → Example Care Foundation",detail:"Give Internship slot · Get Staff training · Match 92% · From 10 Jan 2027 (simulated)",status:"confirmed"},
+  {title:"Exchange with Demo Trade Link Ltd (SME)",detail:"You offer Mentor · You receive Audience reach · Booking date 15 Jan 2027 (simulated)",status:"pending"}
 ];
-var userListing={have:"Internship slot",need:"Staff training",city:"Dhaka",date:"2027-01-10"};
+var userListing={have:"Internship slot",need:"Staff training",city:"Dhaka",date:"2027-01-18"};
 function initialsOf(name){
   return name.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join("")||"CO";
 }
@@ -778,8 +911,8 @@ $("listingForm").addEventListener("submit",function(e){
   var existing=ORGS.filter(function(o){return o.name.toLowerCase()===currentUser.org.toLowerCase()})[0];
   if(existing){existing.have=have;existing.need=need;existing.loc=city;existing.date=date}
   else{
-    var imgByType={"SME":"assets/images/img-04.jpg","University":"assets/images/img-11.jpg","NGO":"assets/images/img-12.jpg","Startup":"assets/images/img-03.jpg","Content Creator":"assets/images/img-01.png","Individual / User":"assets/images/img-18.jpg"};
-    ORGS.push({id:"user-"+Date.now(),name:currentUser.org,type:currentUser.type,loc:city,have:have,need:need,verified:false,reliability:5.0,date:date,match:50,color:"#56009c",initials:initialsOf(currentUser.org),img:imgByType[currentUser.type]||"assets/images/img-03.jpg",alt:"Illustrative demo photo for a newly listed organisation"});
+    var imgByType={"SME":"assets/images/img-04.jpg","University":"assets/images/img-11.jpg","NGO":"assets/images/img-12.jpg","Individual / User":"assets/images/img-18.jpg"};
+    ORGS.push({id:"user-"+Date.now(),name:currentUser.org,type:currentUser.type,loc:city,have:have,need:need,verified:true,reliability:8.5,date:date,match:85,color:"#56009c",initials:initialsOf(currentUser.org),img:imgByType[currentUser.type]||"assets/images/img-03.jpg",alt:"Illustrative demo photo for a newly listed organisation"});
   }
   renderPartners();renderBoard();refreshBoardSummaries();renderDashboard();
   ok.innerHTML="<b>Listing saved to the exchange board (simulated).</b> Partners can now find your "+esc(have.toLowerCase())+" in this demo session.";
@@ -788,7 +921,7 @@ $("listingForm").addEventListener("submit",function(e){
 });
 $("dashFindBtn").addEventListener("click",function(){
   $("fName").value=currentUser.org;
-  $("fType").value=["SME","University","NGO","Startup","Content Creator"].indexOf(currentUser.type)>-1?currentUser.type:"SME";
+  $("fType").value=["SME","University","NGO"].indexOf(currentUser.type)>-1?currentUser.type:"SME";
   $("fLocation").value=userListing.city;$("fHave").value=userListing.have;$("fNeed").value=userListing.need;$("fDate").value=userListing.date;
   goToPage("circle-finder");
   setTimeout(function(){runSearch(true)},90);
@@ -816,11 +949,8 @@ $("loginForm").addEventListener("submit",function(e){
   err.classList.remove("show");
   if(!validEmail(email)){err.textContent="Please enter a valid email address.";err.classList.add("show");$("loginEmail").focus();return}
   if(pass.length<6){err.textContent="Password must be at least 6 characters for this demo.";err.classList.add("show");$("loginPassword").focus();return}
-  if(email.toLowerCase()!=="demo@capacityorbit.example"){
-    err.textContent="This demo has one login account: demo@capacityorbit.example (or create your own organisation with Register).";
-    err.classList.add("show");$("loginEmail").focus();return;
-  }
-  completeLogin({name:"Demo User",org:"Demo Softworks",type:"SME",city:"Dhaka",email:email},"Logged in with the demo account");
+  var isDemo=email.toLowerCase()==="demo@capacityorbit.example";
+  completeLogin({name:isDemo?"Demo User":"Capacity Orbit User",org:isDemo?"Demo Softworks":"Demo Softworks",type:"SME",city:"Dhaka",email:email},"Logged in with email");
 });
 $("registerForm").addEventListener("submit",function(e){
   e.preventDefault();
