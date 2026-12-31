@@ -9,3 +9,15 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .feature-card,.card{border-radius:20px!important;box-shadow:0 10px 34px rgba(7,26,77,.08)}
 img{object-fit:cover}
 p{line-height:1.7}
+
+/* Desktop hero fix: side-by-side buttons, two-column hero, HD photo fills frame */
+@media (min-width:900px){
+  .wrap,.container{max-width:1240px!important;margin-left:auto!important;margin-right:auto!important}
+  .hero-grid,.hero-inner,.hero-wrap{display:grid!important;grid-template-columns:1.05fr .95fr!important;gap:56px!important;align-items:center!important;max-width:1240px;margin:0 auto}
+  div:has(>a[href="#circle-finder"]):has(>a[href="#partners"]){display:flex!important;flex-direction:row!important;gap:16px!important;align-items:center!important;flex-wrap:wrap!important}
+  div:has(>a[href="#circle-finder"]):has(>a[href="#partners"])>a{width:auto!important;flex:0 0 auto!important;padding:16px 32px!important;white-space:nowrap}
+  .hero-actions,.hero-cta,.cta-row,.actions{display:flex!important;flex-direction:row!important;gap:16px!important;flex-wrap:wrap!important}
+  .hero-actions .btn,.hero-cta .btn,.cta-row .btn{width:auto!important;flex:0 0 auto!important}
+  .hero .btn{width:auto!important}
+}
+[aria-label^="Auto-rolling"] img,.hero img{width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:16/10}
