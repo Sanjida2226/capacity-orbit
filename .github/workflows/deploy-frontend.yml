@@ -1,0 +1,62 @@
+name: Deploy frontend ready
+on:
+  push:
+    paths: ['.github/workflows/deploy-frontend.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace site with frontend package, clean and HD
+        run: |
+          set -e
+          mkdir -p /tmp/extract
+          unzip -o Capacity-Orbit-Frontend-Ready.zip -d /tmp/extract
+          rm -rf /tmp/extract/__MACOSX
+          find /tmp/extract -maxdepth 2 | head -80
+          count=$(find /tmp/extract -mindepth 1 -maxdepth 1 | wc -l)
+          only=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d | head -1)
+          if [ "$count" = "1" ] && [ -n "$only" ]; then src="$only"; else src=/tmp/extract; fi
+          # If package wraps site in a subfolder containing index.html, use it
+          if [ ! -f "$src/index.html" ]; then found=$(find /tmp/extract -name index.html | head -1); if [ -n "$found" ]; then src=$(dirname "$found"); fi; fi
+          echo "Source: $src"; ls -la "$src"
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a "$src"/. .
+          rm -rf __MACOSX Capacity-Orbit-Frontend-Ready.zip
+          python3 - <<'PY'
+          import pathlib, re
+          # Clean, human-friendly polish layer on top of the package design
+          css = '''/* Capacity Orbit - clean polish (human-readable tweaks) */
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+          body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+          .trust,.hero-demo-label,[class*=banner]{display:none!important}
+          .hero{background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.45),transparent 60%),linear-gradient(135deg,#050b2e,#071a4d 55%,#0a2a6b)!important}
+          .hero h1{letter-spacing:-.02em;line-height:1.05!important}
+          .btn-primary,.hero .btn{border-radius:999px!important;box-shadow:0 12px 30px rgba(124,58,237,.35);transition:transform .2s}
+          .btn-primary:hover,.hero .btn:hover{transform:translateY(-2px)}
+          .feature-card,.card{border-radius:20px!important;box-shadow:0 10px 34px rgba(7,26,77,.08)}
+          img{object-fit:cover}
+          p{line-height:1.7}
+          '''
+          pathlib.Path('css').mkdir(exist_ok=True)
+          pathlib.Path('css/clean.css').write_text(css)
+          hd={'img-04':'photo-1522071820081-009f0129c71c','img-11':'photo-1524178232363-1fb2b075b655','img-12':'photo-1488521787991-ed7bbaae773c','img-16':'photo-1497366216548-37526070297c','img-10':'photo-1522202176988-66273c2fd55f','img-15':'photo-1552664730-d307ca884978','img-20':'photo-1517245386807-bb43f82c33c4'}
+          for p in pathlib.Path('.').rglob('*.html'):
+              s=p.read_text(errors='ignore')
+              for k,v in hd.items():
+                  s=s.replace('assets/images/'+k+'.jpg','https://images.unsplash.com/'+v+'?auto=format&fit=crop&w=2400&q=90')
+              if 'clean.css' not in s and '</head>' in s:
+                  s=s.replace('</head>','<link rel="stylesheet" href="css/clean.css?v=frontend1">\n</head>')
+              if 'loading=' not in s:
+                  s=s.replace('<img ','<img loading="lazy" decoding="async" ')
+              p.write_text(s)
+          print('polished')
+          PY
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git status --short | head -60
+          git commit -m "Deploy Capacity Orbit frontend ready package (clean HD)"
+          git push
