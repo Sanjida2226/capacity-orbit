@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'organisation';
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+          && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+    match /organisations/{uid} {
+      allow get, list: if true;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.ownerUid == uid
+        && request.resource.data.role == 'organisation'
+        && (request.resource.data.verified == false
+          || (request.resource.data.isDemo == true
+            && request.auth.token.email == 'demo@capacityorbit.example'));
+      allow update: if (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['verified', 'updatedAt']))
+        || (signedIn() && request.auth.uid == uid
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.verified == resource.data.verified
+          && request.resource.data.reliability == resource.data.reliability
+          && request.resource.data.isDemo == resource.data.isDemo);
+      allow delete: if isAdmin();
+    }
+    match /posts/{postId} {
+      allow get, list: if true;
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.orgName ==
+          get(/databases/$(database)/documents/organisations/$(request.auth.uid)).data.name;
+      allow update: if (isAdmin()
+          || (signedIn() && resource.data.ownerUid == request.auth.uid))
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+    }
+    match /requests/{requestId} {
+      allow get, list: if signedIn() && (resource.data.fromUid == request.auth.uid
+        || resource.data.toUid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'updatedAt'])
+        && ((resource.data.toUid == request.auth.uid
+            && resource.data.status == 'pending'
+            && request.resource.data.status in ['accepted', 'rejected'])
+          || (resource.data.fromUid == request.auth.uid
+            && resource.data.status == 'pending'
+            && request.resource.data.status == 'cancelled')
+          || ((resource.data.fromUid == request.auth.uid
+              || resource.data.toUid == request.auth.uid)
+            && resource.data.status == 'accepted'
+            && request.resource.data.status == 'delivered')
+          || isAdmin());
+      allow delete: if isAdmin();
+    }
+    match /notifications/{notificationId} {
+      allow get, list: if signedIn() && resource.data.userUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.userUid != request.auth.uid
+        && request.resource.data.read == false;
+      allow update: if signedIn() && resource.data.userUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow delete: if signedIn() && resource.data.userUid == request.auth.uid;
+    }
+  }
+}
