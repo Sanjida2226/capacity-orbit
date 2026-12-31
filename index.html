@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacity Orbit — Connecting Resources. Creating Opportunities.</title>
+<meta name="description" content="Capacity Orbit connects SMEs, startups, universities, NGOs and content creators to share spare resources through smart matching and three-way partnership circles for SDG 17.">
+<link rel="icon" type="image/png" href="assets/images/img-05.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<div class="banner"><span>SIMULATED DEMO DATA: ALL ORGANISATIONS ARE FICTIONAL &nbsp;·&nbsp; <b>SDG 17.16</b></span></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home" aria-label="Capacity Orbit — home">
+      <img src="assets/images/img-05.png" alt="Capacity Orbit logo: three people inside an orbit ring">
+      <span><span class="word">Capacity <span>Orbit</span></span><span class="tag">CONNECTING RESOURCES. CREATING OPPORTUNITIES.</span></span>
+    </a>
+    <nav class="links" aria-label="Main navigation">
+
+      <a href="#home" data-nav="home">Home</a>
+      <button type="button" class="nav-svc-btn" id="svcBtn" aria-haspopup="true" aria-expanded="false" aria-controls="megaMenu">Services<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <a href="#partners" data-nav="partners">Partners</a>
+      <a href="#have-need" data-nav="have-need">Have / Need</a>
+      <a href="#circle-finder" data-nav="circle-finder">Circle Finder</a>
+      <a href="#docs" data-nav="docs">Docs</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-login auth-nav-btn" id="authNavBtn" href="#login">Login / Register</a>
+      <a class="btn btn-primary btn-sm" href="#circle-finder">Find a Circle →</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#001450" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mega" id="megaMenu" role="region" aria-label="Services menu">
+    <div class="mega-in">
+      <div class="mega-grid">
+        <div class="mega-col">
+          <h3>BY RESOURCE</h3>
+          <button type="button" class="mega-link" data-svc="resource:Internship slot"><span class="mi" style="background:#14277e"><img src="assets/images/img-06.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Internship Slot</b><small>1 HAVE · 1 NEED in demo</small></span></button>
+          <button type="button" class="mega-link" data-svc="resource:Computer lab / facility"><span class="mi" style="background:#5b2ee5"><img src="assets/images/img-07.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Computer Lab / Facility</b><small>1 HAVE · 1 NEED in demo</small></span></button>
+          <button type="button" class="mega-link" data-svc="resource:Staff training"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-08.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Staff Training</b><small>1 HAVE · 2 NEED in demo</small></span></button>
+          <button type="button" class="mega-link" data-svc="resource:Promotion & content"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-09.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Promotion &amp; Content</b><small>2 HAVE · 1 NEED in demo</small></span></button>
+          <button type="button" class="mega-link" data-svc="resource:Mentor"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Mentor</b><small>1 HAVE · 1 NEED in demo</small></span></button>
+          <button type="button" class="mega-link" data-svc="resource:Equipment sharing"><span class="mi" style="background:#14277e"><img src="assets/images/img-14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Equipment Sharing</b><small>1 HAVE · 1 NEED in demo</small></span></button>
+          <button type="button" class="mega-link" data-svc="resource:Digital skills training"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-18.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Digital Skills Training</b><small>1 HAVE · 1 NEED in demo</small></span></button>
+        </div>
+        <div class="mega-col">
+          <h3>BY ORGANISATION</h3>
+          <button type="button" class="mega-link" data-svc="org:SME"><span class="mi" style="background:#14277e"><img src="assets/images/img-04.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>SME — Main User</b><small>3 demo partners</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="org:University"><span class="mi" style="background:#5b2ee5"><img src="assets/images/img-11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>University</b><small>1 demo partner</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="org:NGO"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>NGO</b><small>2 demo partners</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="org:Startup"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-03.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Startup</b><small>1 demo partner</small></span></button>
+          <button type="button" class="mega-link" data-svc="org:Content Creator"><span class="mi" style="background:#8a00e6"><img src="assets/images/img-01.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Content Creator</b><small>1 demo partner</small></span></button>
+        </div>
+        <div class="mega-col">
+          <h3>EXPLORE</h3>
+          <button type="button" class="mega-link" data-svc="page:circle-finder"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-12.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Circle Finder</b><small>Find a 3-way swap circle</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="page:have-need"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-13.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Have / Need Board</b><small>Gives and needs board</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="page:partners"><span class="mi" style="background:#14277e"><img src="assets/images/img-03.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Partner Directory</b><small>Search and filter partners</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="doc:doc-score"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Match Score</b><small>100-point score explained</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="page:docs"><span class="mi" style="background:#14277e"><img src="assets/images/img-08.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Documentation</b><small>SDG 17.16 and disclosures</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="mega-col">
+          <h3>BY LOCATION</h3>
+          <button type="button" class="mega-link" data-svc="location:Dhaka"><span class="mi" style="background:#14277e"><img src="assets/images/img-15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Dhaka</b><small>5 demo partners</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="location:Chattogram"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Chattogram</b><small>1 demo partner</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="mega-link" data-svc="location:Sylhet"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-17.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mt"><b>Sylhet</b><small>2 demo partners</small></span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="mega-feat">
+            <b>Zero-money circles</b>
+            <p>Give one spare resource, get one back — three organisations, one loop, ৳0.</p>
+
+            <button type="button" data-svc="page:circle-finder">Find a Circle →</button>
+          </div>
+        </div>
+      </div>
+      <div class="mega-foot">
+        <span>Simulated demo data — all 8 organisations are fictional · SDG 17.16</span>
+        <button type="button" data-svc="page:partners">Browse all partners →</button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" data-nav="home">Home</a>
+    <button type="button" class="m-svc-btn" id="mSvcBtn" aria-expanded="false" aria-controls="mSvcPanel">Services<svg class="chev" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="m-svc-panel" id="mSvcPanel">
+      <h3>BY RESOURCE</h3>
+      <div class="m-svc-grid">
+        <button type="button" data-svc="resource:Internship slot"><span class="mi" style="background:#14277e"><img src="assets/images/img-06.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Internship Slot</button>
+        <button type="button" data-svc="resource:Computer lab / facility"><span class="mi" style="background:#5b2ee5"><img src="assets/images/img-07.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Computer Lab / Facility</button>
+        <button type="button" data-svc="resource:Staff training"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-08.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Staff Training</button>
+        <button type="button" data-svc="resource:Promotion & content"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-09.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Promotion &amp; Content</button>
+        <button type="button" data-svc="resource:Mentor"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Mentor</button>
+        <button type="button" data-svc="resource:Equipment sharing"><span class="mi" style="background:#14277e"><img src="assets/images/img-14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Equipment Sharing</button>
+        <button type="button" data-svc="resource:Digital skills training"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-18.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Digital Skills Training</button>
+      </div>
+
+      <h3>BY ORGANISATION</h3>
+      <div class="m-svc-grid">
+        <button type="button" data-svc="org:SME"><span class="mi" style="background:#14277e"><img src="assets/images/img-04.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>SME</button>
+        <button type="button" data-svc="org:University"><span class="mi" style="background:#5b2ee5"><img src="assets/images/img-11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>University</button>
+        <button type="button" data-svc="org:NGO"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-20.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>NGO</button>
+        <button type="button" data-svc="org:Startup"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-03.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Startup</button>
+        <button type="button" data-svc="org:Content Creator"><span class="mi" style="background:#8a00e6"><img src="assets/images/img-01.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Content Creator</button>
+      </div>
+      <h3>EXPLORE</h3>
+      <div class="m-svc-grid">
+        <button type="button" data-svc="page:circle-finder"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-01.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Circle Finder</button>
+        <button type="button" data-svc="page:have-need"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-13.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Have / Need</button>
+        <button type="button" data-svc="doc:doc-score"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Match Score</button>
+        <button type="button" data-svc="page:partners"><span class="mi" style="background:#14277e"><img src="assets/images/img-03.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Partner Directory</button>
+        <button type="button" data-svc="page:docs"><span class="mi" style="background:#14277e"><img src="assets/images/img-02.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Documentation</button>
+      </div>
+      <h3>BY LOCATION</h3>
+      <div class="m-svc-grid">
+        <button type="button" data-svc="location:Dhaka"><span class="mi" style="background:#14277e"><img src="assets/images/img-15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Dhaka</button>
+        <button type="button" data-svc="location:Chattogram"><span class="mi" style="background:#6d00c2"><img src="assets/images/img-16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Chattogram</button>
+        <button type="button" data-svc="location:Sylhet"><span class="mi" style="background:#0a1f6e"><img src="assets/images/img-17.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Sylhet</button>
+      </div>
+    </div>
+    <a href="#partners" data-nav="partners">Partners</a>
+    <a href="#have-need" data-nav="have-need">Have / Need</a>
+    <a href="#circle-finder" data-nav="circle-finder">Circle Finder</a>
+    <a href="#impact" data-nav="impact">Impact &amp; SDG 17.16</a>
+    <a href="#docs" data-nav="docs">Docs</a>
+    <div class="row">
+      <a class="btn btn-outline" id="authMobileBtn" href="#login">Login / Register</a>
+
+    </div>
+    <div class="row">
+      <a class="btn btn-outline" href="#partners">See Partners</a>
+      <a class="btn btn-primary" href="#circle-finder">Find a Circle →</a>
+    </div>
+  </div>
+</header>
+<main id="mainContent">
+
+<div class="page" id="page-home">
+  <section class="hero" id="heroSection">
+    <div class="wrap hero-in">
+      <div>
+        <span class="chip"><span class="dot"></span>SMEs · STARTUPS · CREATORS · SDG 17.16</span>
+        <h1>Give what you have. <em>Get what you need.</em></h1>
+        <p class="sub"><b>Capacity Orbit connects SMEs, startups, universities, NGOs and content creators.</b> Give an internship slot you can spare, and get staff training back — a <b>University</b> and an <b>NGO</b> complete the three-way circle, so nobody pays cash. <b>৳0, start to finish.</b></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#circle-finder">Find a Circle →</a>
+          <a class="btn btn-outline" href="#partners">See Partners →</a>
+        </div>
+        <div class="trust">
+          <div class="faces" aria-hidden="true">
+
+            <span class="face"><img src="assets/images/img-18.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
+            <span class="face"><img src="assets/images/img-20.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
+            <span class="face"><img src="assets/images/img-01.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
+          </div>
+
+          <p><b>SMEs, startups &amp; creators</b> · University + NGO partners<br>Young people browse internship &amp; training chances free — no login to browse</p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-art hero-showcase" id="heroShowcase" aria-label="Auto-rolling showcase: SME main user with University and NGO partners">
+          <div class="hero-slides">
+            <figure class="hero-slide active"><img src="assets/images/img-02.png" fetchpriority="high" decoding="async" alt="SME software team collaborating in an office (illustrative demo photo)"><figcaption><span>SME · MAIN USER</span><b>Give an internship slot. Get staff training — no budget needed.</b></figcaption></figure>
+            <figure class="hero-slide"><img src="assets/images/img-03.jpg" alt="University students in a computer lab / facility (illustrative demo photo)" loading="lazy"><figcaption><span>UNIVERSITY · PARTNER</span><b>Give an empty computer lab / facility. Get internship places for students.</b></figcaption></figure>
+            <figure class="hero-slide"><img src="assets/images/img-06.jpg" alt="NGO community volunteers joining hands (illustrative demo photo)" loading="lazy"><figcaption><span>NGO · PARTNER</span><b>Give staff training. Get a hall and reach the community.</b></figcaption></figure>
+          </div>
+          <div class="hero-slide-ui">
+            <div class="hero-dots" role="tablist" aria-label="Choose hero image">
+              <button type="button" class="active" data-hero-slide="0" aria-label="Show SME image"></button>
+              <button type="button" data-hero-slide="1" aria-label="Show University image"></button>
+              <button type="button" data-hero-slide="2" aria-label="Show NGO image"></button>
+                          </div>
+            <span class="hero-demo-label">ILLUSTRATIVE DEMO PHOTOS</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="proof-strip" aria-label="Demo proof points">
+    <div class="wrap proof-in">
+      <span><b>8</b> demo partners — 3 SME · 1 Startup · 1 Creator · 1 University · 2 NGO</span>
+      <span><b>92/100</b> top example match score, breakdown shown</span>
+      <span><b>৳0</b> money needed, start to finish</span>
+      <span><b>SDG 17.16</b> simulated demo data</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="main-services" aria-labelledby="mainServicesTitle">
+      <div class="sec-head">
+        <span class="chip"><span class="dot"></span>CORE FEATURES</span>
+        <h2 id="mainServicesTitle">Four features. One zero-money circle.</h2>
+        <p>Everything else supports these four. Explore without an account — demo login is only needed to collaborate, book, or post a listing.</p>
+      </div>
+      <div class="main-service-grid">
+        <article class="main-service">
+          <span class="ms-photo"><img src="assets/images/img-07.jpg" alt="Shared workspace listed as spare capacity (illustrative demo photo)" loading="lazy"><span>HAVE / NEED</span><span class="ms-ico" aria-hidden="true"><img src="assets/images/img-09.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span>
+          <div class="ms-body"><span class="ms-no">01</span><h3>Have / Need Post</h3><p>An SME posts one resource it can give — an internship slot, a mentor, promotion & content — and one it needs. That single post is all the circle needs to start.</p><div class="ms-actions"><a class="btn btn-navy btn-sm" href="#have-need">Browse the Board →</a><button type="button" class="btn btn-outline btn-sm" data-auth-action="list">Post Have / Need</button></div></div>
+        </article>
+
+        <article class="main-service">
+
+          <span class="ms-photo"><img src="assets/images/img-10.jpg" alt="People learning together in a skills workshop (illustrative demo photo)" loading="lazy"><span>TRANSPARENT SCORE</span><span class="ms-ico" aria-hidden="true"><img src="assets/images/img-15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span>
+          <div class="ms-body"><span class="ms-no">02</span><h3>Match Score, Shown Openly</h3>
+            <div class="score-mini" role="img" aria-label="Match score breakdown out of 100: category 40, location 20, date 15, verification 15, reliability 10">
+              <span class="row"><span>Category</span><span class="bar"><i style="width:100%"></i></span><span class="pts">40</span></span>
+              <span class="row"><span>Location</span><span class="bar"><i style="width:100%"></i></span><span class="pts">20</span></span>
+              <span class="row"><span>Date</span><span class="bar"><i style="width:80%"></i></span><span class="pts">15</span></span>
+              <span class="row"><span>Verification</span><span class="bar"><i style="width:100%"></i></span><span class="pts">15</span></span>
+              <span class="row"><span>Reliability</span><span class="bar"><i style="width:90%"></i></span><span class="pts">10</span></span>
+            </div>
+            <p class="score-note">Numbers above are the maximum points (weights) for each part, not a result. Every circle shows its own breakdown out of 100 — no black box.</p>
+            <a class="btn btn-navy btn-sm" href="#docs" data-doc="doc-score">How Scoring Works →</a></div>
+        </article>
+        <article class="main-service featured">
+          <span class="ms-photo"><img src="assets/images/img-16.jpg" alt="SME, university and NGO partners planning a swap circle together (illustrative demo photo)" loading="lazy"><span>CORE FEATURE</span><span class="ms-ico" aria-hidden="true"><img src="assets/images/img-17.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span>
+          <div class="ms-body"><span class="ms-no">03</span><h3>Circle Finder</h3><p>A two-way swap often fails — neither side wants what the other offers. Circle Finder adds the third partner: SME → University → NGO → back to the SME, for ৳0.</p><a class="btn btn-primary btn-sm" href="#circle-finder">Find My Circle →</a></div>
+        </article>
+        <article class="main-service">
+          <span class="ms-photo"><img src="assets/images/img-18.jpg" alt="Computer lab / facility ready for a confirmed exchange (illustrative demo photo)" loading="lazy"><span>TRUSTED HANDOVER</span><span class="ms-ico" aria-hidden="true"><img src="assets/images/img-20.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span>
+          <div class="ms-body"><span class="ms-no">04</span><h3>Delivery Confirmation</h3>
+            <ol class="delivery-steps">
+              <li><span class="n">1</span>Send the circle request</li>
+              <li><span class="n">2</span>Both partners accept the dates</li>
+              <li><span class="n">3</span>Each side confirms delivery</li>
+              <li><span class="n">4</span>Review builds the trust record</li>
+            </ol>
+            <button type="button" class="btn btn-navy btn-sm" data-auth-action="book">Start a Request →</button></div>
+        </article>
+      </div>
+    </section>
+  </div>
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="chip"><span class="dot"></span>DEMO CIRCLE</span>
+        <h2>One Circle. Three Winners.</h2>
+        <p>No money changes hands. Each organisation gives what it has spare — and gets what it actually needs.</p>
+      </div>
+      <div class="cards3" id="storyCards"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta">
+      <div>
+
+        <span class="chip"><span class="dot"></span>START YOUR CIRCLE</span>
+        <h2>Ready to Trade What You Have?</h2>
+        <p>Find a zero-money partnership circle in minutes.</p>
+      </div>
+      <a class="btn btn-primary" href="#circle-finder">Find a Circle →</a>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-partners">
+  <div class="wrap">
+    <div class="explore-head">
+      <div>
+        <a class="back-link" href="#home">← Back to Home</a>
+        <span class="chip sim">SIMULATED DEMO DATA — ALL ORGANISATIONS ARE FICTIONAL</span>
+        <h1>Explore<br><span>Partner Directory</span></h1>
+        <p>Three demo SMEs, one startup, one content creator, one university and two NGOs — all fictional. Search, filter, and open a profile to check its admin-verification badge and proposed exchange. Browsing needs no login. Directory scores are example matches out of 100 against the Demo Softworks profile.</p>
+        <div class="explore-search" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="pSearch" type="search" placeholder="Search name, resource, city…" autocomplete="off" aria-label="Search partners">
+          <button type="button" id="pSearchBtn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter by organisation type">
+          <button type="button" class="on" data-type-chip="">All</button>
+          <button type="button" data-type-chip="SME">SME</button>
+
+          <button type="button" data-type-chip="University">University</button>
+          <button type="button" data-type-chip="NGO">NGO</button>
+          <button type="button" data-type-chip="Startup">Startup</button>
+          <button type="button" data-type-chip="Content Creator">Content Creator</button>
+        </div>
+
+      </div>
+      <div class="explore-art"><img class="page-art-photo" src="assets/images/img-01.png" alt="SME team presenting to a customer audience (illustrative demo photo)" loading="lazy" decoding="async">
+        <div class="swap-art" aria-hidden="true"><span class="ring2"></span><span class="node n1"><i style="background:#14277e"></i>SME</span><span class="node n2"><i style="background:#6d00c2"></i>University</span><span class="node n3"><i style="background:#0a1f6e"></i>NGO</span><div class="core"><div><b>৳0</b><span>MONEY NEEDED</span></div></div></div>
+      </div>
+    </div>
+    <div class="toolbar" role="search">
+      <div class="grid">
+        <div class="field">
+          <label for="pType">ORGANISATION TYPE</label>
+          <select id="pType"><option value="">All types</option><option>SME</option><option>University</option><option>NGO</option><option>Startup</option><option>Content Creator</option></select>
+        </div>
+        <div class="field">
+          <label for="pResource">RESOURCE (HAVE OR NEED)</label>
+          <select id="pResource"><option value="">All resources</option></select>
+        </div>
+        <div class="field">
+          <label for="pLocation">LOCATION</label>
+          <select id="pLocation"><option value="">All locations</option><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option></select>
+        </div>
+        <div class="field">
+          <label for="pSort">SORT BY</label>
+          <select id="pSort">
+            <option value="match-desc">Match score: high → low</option>
+            <option value="match-asc">Match score: low → high</option>
+            <option value="name">Name: A → Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <p class="result-count" id="pCount" aria-live="polite"></p>
+    <div class="partner-grid" id="partnerGrid"></div>
+  </div>
+</div>
+
+<div class="page" id="page-have-need">
+  <div class="wrap">
+    <div class="explore-head">
+      <div>
+        <a class="back-link" href="#home">← Back to Home</a>
+        <span class="chip sim">SIMULATED DEMO DATA — ALL ORGANISATIONS ARE FICTIONAL</span>
+        <h1>Have / Need<br><span>Exchange Board</span></h1>
+        <p>SMEs post what they can give and what they need; university and NGO partners post theirs. The bridge between a navy HAVE and a purple NEED is where a swap circle begins. Young people can browse internship and training posts freely.</p>
+        <div class="explore-search" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="bSearch" type="search" placeholder="Search organisations or resources…" autocomplete="off" aria-label="Search the exchange board">
+          <button type="button" id="bSearchBtn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter by organisation type">
+          <button type="button" class="on" data-board-chip="">All</button>
+          <button type="button" data-board-chip="SME">SME</button>
+          <button type="button" data-board-chip="University">University</button>
+          <button type="button" data-board-chip="NGO">NGO</button>
+          <button type="button" data-board-chip="Startup">Startup</button>
+          <button type="button" data-board-chip="Content Creator">Content Creator</button>
+        </div>
+      </div>
+      <div class="explore-art"><img class="page-art-photo" src="assets/images/img-02.png" alt="Intern learning alongside a mentor at a desk (illustrative demo photo)" loading="lazy" decoding="async">
+        <div class="swap-art" aria-hidden="true"><span class="ring2"></span><span class="node n1"><i style="background:#14277e"></i>HAVE — Give</span><span class="node n2"><i style="background:#6d00c2"></i>NEED — Get</span><span class="node n3"><i style="background:#0a1f6e"></i>3-Way Swap</span><div class="core"><div><b>৳0</b><span>MONEY NEEDED</span></div></div></div>
+      </div>
+    </div>
+    <div class="supply" id="supplySummary" aria-label="Simulated supply and demand summary"></div>
+    <div class="toolbar">
+      <div class="grid cols3">
+
+        <div class="field">
+          <label for="bResource">RESOURCE</label>
+          <select id="bResource"><option value="">All resources</option></select>
+
+        </div>
+        <div class="field">
+          <label for="bLocation">LOCATION</label>
+          <select id="bLocation"><option value="">All locations</option><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option></select>
+        </div>
+        <div class="field">
+          <label for="bType">ORGANISATION TYPE</label>
+          <select id="bType"><option value="">All types</option><option>SME</option><option>University</option><option>NGO</option><option>Startup</option><option>Content Creator</option></select>
+        </div>
+      </div>
+
+    </div>
+    <div class="board-action-bar"><p><b>Have spare capacity?</b><span>List it on the board so a circle can find you. Browsing is free — posting needs demo login.</span></p><button type="button" class="btn btn-primary btn-sm" data-auth-action="list">+ Post Have / Need</button></div>
+    <p class="result-count" id="bCount" aria-live="polite"></p>
+    <div class="board" id="boardList"></div>
+  </div>
+</div>
+
+<div class="page" id="page-circle-finder">
+  <div class="wrap">
+    <div class="docs-hero">
+      <div>
+        <a class="back-link" href="#home">← Back to Home</a>
+        <span class="chip sim">SIMULATED DEMO DATA — ALL ORGANISATIONS ARE FICTIONAL</span>
+        <h1>Circle<br><span>Finder</span></h1>
+        <p>Built for SMEs: tell us what you have and what you need, and Circle Finder looks for the university and NGO partners who complete a three-way, zero-money circle with you — scored openly, out of 100.</p>
+        <form class="explore-search" id="finderTopSearch" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="finderSearch" type="search" placeholder="Search partners…" autocomplete="off" aria-label="Search partners">
+          <button type="submit" aria-label="Search partners"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+        </form>
+      </div>
+      <div>
+        <div class="docs-art"><img class="page-art-photo" src="assets/images/img-13.jpg" alt="Mentor guiding a small team in a workshop (illustrative demo photo)" loading="lazy" decoding="async"><div class="swap-art" aria-hidden="true"><span class="ring2"></span><span class="node n1"><i style="background:#14277e"></i>You (Partner A)</span><span class="node n2"><i style="background:#6d00c2"></i>Partner B</span><span class="node n3"><i style="background:#0a1f6e"></i>Partner C</span><div class="core"><div><b>3-Way</b><span>SWAP CIRCLE</span></div></div></div></div>
+        <div class="docs-tiles">
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>8 Demo Partners</div>
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>3-Way Swap Circles</div>
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>92/100 Example Match</div>
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-17.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>৳0 Money Needed</div>
+        </div>
+      </div>
+    </div>
+    <div class="finder-grid">
+      <form class="panel" id="finderForm" novalidate>
+        <h2>Your Organisation</h2>
+        <p class="hint">Pre-filled with the Demo Softworks example. Change anything and search again — matching uses exact resource categories only.</p>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="fName">ORGANISATION NAME (DEMO)</label>
+            <input id="fName" type="text" value="Demo Softworks" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fType">ORGANISATION TYPE</label>
+
+            <select id="fType"><option>SME</option><option>University</option><option>NGO</option><option>Startup</option><option>Content Creator</option></select>
+          </div>
+
+          <div class="field">
+            <label for="fLocation">PREFERRED LOCATION</label>
+            <select id="fLocation"><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option></select>
+          </div>
+          <div class="field">
+            <label for="fHave">I HAVE</label>
+            <select id="fHave"></select>
+          </div>
+          <div class="field">
+            <label for="fNeed">I NEED</label>
+            <select id="fNeed"></select>
+          </div>
+          <div class="field full">
+            <label for="fDate">AVAILABLE DATE</label>
+            <input id="fDate" type="date" value="2027-01-10">
+          </div>
+        </div>
+        <div class="presets">
+          <span>TRY AN EXAMPLE</span>
+          <button type="button" class="preset" data-preset="default">Internship slot → Staff training</button>
+          <button type="button" class="preset" data-preset="alt">Staff training → Computer lab / facility</button>
+          <button type="button" class="preset" data-preset="none">Mentor → Computer lab / facility (no match)</button>
+        </div>
+        <div class="form-error" id="formError" role="alert"></div>
+        <button class="btn btn-primary" id="findBtn" type="submit" style="width:100%;margin-top:20px">Find a Circle →</button>
+        <p class="hint" style="margin:14px 0 0;text-align:center">Simulated demo only — no real request is sent.</p>
+      </form>
+      <div class="panel result-panel" id="resultPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-docs">
+  <div class="wrap">
+    <div class="docs-hero">
+      <div>
+        <a class="back-link" href="#home">← Back to Home</a>
+        <span class="chip sim">SIMULATED DEMO DATA — ALL ORGANISATIONS ARE FICTIONAL</span>
+        <h1>Project<br><span>Documentation</span></h1>
+        <p>What Capacity Orbit does, how the match score works, what it cannot do yet, and the AI and simulated-data disclosures, stated openly.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#circle-finder">Find a Circle →</a>
+          <a class="btn btn-outline" href="#docs" data-doc="doc-what">Read the Docs</a>
+        </div>
+
+      </div>
+      <div>
+        <div class="docs-art"><img class="page-art-photo" src="assets/images/img-20.jpg" alt="Trainer leading a staff skills session (illustrative demo photo)" loading="lazy" decoding="async"><div class="swap-art" aria-hidden="true"><span class="ring2"></span><span class="node n1"><i style="background:#14277e"></i>Problem</span><span class="node n2"><i style="background:#6d00c2"></i>Match Score</span><span class="node n3"><i style="background:#0a1f6e"></i>Solution</span><div class="core"><div><b>17.16</b><span>SDG TARGET</span></div></div></div></div>
+        <div class="docs-tiles" aria-hidden="true">
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-01.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>SMEs &amp; Startups</div>
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-02.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Universities</div>
+
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-07.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>NGOs &amp; Creators</div>
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-09.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Youth Browse Free</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="docs-grid">
+      <nav class="toc" aria-label="Documentation sections">
+        <h3>ON THIS PAGE</h3>
+        <a href="#docs" data-doc="doc-what">What It Does</a>
+        <a href="#docs" data-doc="doc-problem">Problem &amp; Solution</a>
+        <a href="#docs" data-doc="doc-sdg">SDG 17.16</a>
+        <a href="#docs" data-doc="doc-how">How It Works</a>
+        <a href="#docs" data-doc="doc-score">Match Score</a>
+        <a href="#docs" data-doc="doc-trust">Trust &amp; Admin Verification</a>
+        <a href="#docs" data-doc="doc-features">Working Features</a>
+        <a href="#docs" data-doc="doc-limits">Limitations</a>
+        <a href="#docs" data-doc="doc-data">Simulated Data Disclosure</a>
+        <a href="#docs" data-doc="doc-ai">AI &amp; Third-Party Disclosure</a>
+        <a href="#docs" data-doc="doc-team">Team</a>
+        <a href="#docs" data-doc="doc-setup">Setup</a>
+        <a href="#docs" data-doc="doc-sustain">Sustainability</a>
+        <a href="#docs" data-doc="doc-terms">Terms</a>
+        <a href="#docs" data-doc="doc-privacy">Privacy</a>
+        <a href="#docs" data-doc="doc-contact">Contact</a>
+      </nav>
+      <div>
+        <section class="doc-sec" id="doc-what">
+          <h2>What It Does</h2>
+          <p>Capacity Orbit (SDG 17, target 17.16) is <b>built for SMEs</b> — small businesses that need staff training but cannot afford to buy it. An SME lists one resource it <b>has</b> spare (an internship slot, a mentor, promotion & content) and one it <b>needs</b>. A <b>university</b> and an <b>NGO</b> join as partners, and the Circle Finder closes a 3-way loop so everyone gives something and everyone gets something — with no cash changing hands. Young people are the beneficiary: they browse internship and training opportunities freely, with no login.</p>
+          <p>Example: Demo Softworks gives an internship slot to Sample City University, the university gives its computer lab / facility to Example Care Foundation, and the foundation gives staff training back to Demo Softworks.</p>
+        </section>
+        <section class="doc-sec" id="doc-problem">
+          <h2>Problem &amp; Solution</h2>
+          <p>Capacity Orbit addresses key challenges faced by universities, SMEs, NGOs, startups and content creators in accessing, sharing and utilizing available resources.</p>
+          <h3>1. Underutilization of Organizational Resources</h3>
+          <p><b>Problem:</b> Many organizations have unused computer labs, equipment, training facilities and venues, while others need them but cannot easily access them.</p>
+          <p><b>Proposed Solution – Resource Sharing:</b> Organizations list available resources and share them with organizations that need them, utilizing existing resources and reducing unnecessary expenses.</p>
+          <h3>2. Difficulty Finding Suitable Partners</h3>
+          <p><b>Problem:</b> Organizations struggle to find partners whose resources, services or capabilities match their requirements.</p>
+          <p><b>Proposed Solution – Smart Matching:</b> A rule-based matching system identifies partners by resource category, location, availability, verification status and reliability.</p>
+          <h3>3. Limitations of Traditional Two-Way Partnerships</h3>
+          <p><b>Problem:</b> Two organizations may not partner because their needs and resources do not directly match.</p>
+          <p><b>Proposed Solution – Three-Way Partnership Circle Finder:</b> Three organizations are connected in a circle where each provides something another needs. Example: a university gives lab access to an NGO, the NGO gives digital skills training to an SME, and the SME gives internships to the university's students.</p>
+          <h3>4. Lack of Marketing Support for New Entrepreneurs</h3>
+          <p><b>Problem:</b> Small businesses, startups and new entrepreneurs have limited marketing budgets.</p>
+          <p><b>Proposed Solution – Promotion Exchange:</b> Organizations exchange social media promotion, content creation and marketing assistance without direct monetary transactions.</p>
+          <h3>5. Difficulty Identifying Trustworthy Partners</h3>
+          <p><b>Problem:</b> Organizations hesitate to collaborate when partner reliability is unknown.</p>
+          <p><b>Proposed Solution – Integrated Trust and Reliability System:</b> Verification status, previous partnership records and reliability information support safer, informed decisions.</p>
+          <h3>6. Limited Access to Equipment and Facilities</h3>
+          <p><b>Problem:</b> Educational institutions, startups and small organizations cannot always afford expensive equipment or specialized facilities.</p>
+          <p><b>Proposed Solution – Equipment and Facility Sharing:</b> Available equipment, laboratories, workspaces and facilities are shared for temporary access, reducing cost and improving utilization.</p>
+          <h3>7. Difficulty Tracking Partnership Outcomes</h3>
+          <p><b>Problem:</b> Organizations lack a centralized way to monitor collaborations and outcomes.</p>
+          <p><b>Proposed Solution – Impact Dashboard:</b> Partnership activities, shared resources, collaboration progress and impact are tracked in one dashboard.</p>
+          <h3>Core Innovation</h3>
+          <p>The main innovation is the <b>Three-Way Partnership Circle Finder</b>, combined with rule-based <b>Smart Matching</b>, identifying circular opportunities among three organizations so each provides a resource or service another needs.</p>
+        </section>
+        <section class="doc-sec" id="doc-sdg">
+
+          <h2>SDG 17.16</h2>
+          <p>Capacity Orbit is built for <b>SDG 17: Partnerships for the Goals</b>, specifically <b>target 17.16</b> — multi-stakeholder partnerships that share knowledge and resources.</p>
+          <p>By matching SMEs (the main user) with university and NGO partners into resource-sharing circles, the platform turns idle capacity into partnership value without requiring funding first. SMEs gain skilled staff, universities gain student placement and industry links, and NGOs gain facilities and promotion support.</p>
+        </section>
+        <section class="doc-sec" id="doc-how">
+          <h2>How It Works</h2>
+          <ul>
+            <li><b>List Have / Need</b> — each organisation states one resource it can give and one it needs.</li>
+            <li><b>Find the circle</b> — you give your Have to Partner B (who needs it), Partner B gives its Have to Partner C (who needs it), and Partner C gives your Need back to you.</li>
+            <li><b>Review the score</b> — every handover is scored openly, and the circle shows the average.</li>
+
+            <li><b>Start the partnership</b> — send a (simulated) partnership request to both partners.</li>
+            <li><b>Confirm delivery</b> — both partners accept the dates, each side confirms delivery in the dashboard, and a review builds the trust record.</li>
+          </ul>
+        </section>
+        <section class="doc-sec" id="doc-score">
+          <h2>Match Score</h2>
+          <p>Each handover in the circle is scored out of 100, and the circle shows the average of its three handovers. Location and date compare the giver with the receiver; verification and reliability belong to the giver.</p>
+          <div class="formula">
+            <b>Match Score (100):</b>
+            <span>Category <b>40</b></span><span>Location <b>20</b></span><span>Date <b>15</b></span><span>Verification <b>15</b></span><span>Reliability <b>10</b></span>
+          </div>
+          <div class="callout navy">Matching uses <b>exact category matches only</b>, so every circle the finder returns earns the full 40 category points on each handover. Same-city handovers earn more location points, closer availability dates earn more date points, and verified, reliable givers earn more trust points.</div>
+        </section>
+        <section class="doc-sec" id="doc-trust">
+          <h2>Trust &amp; Admin Verification</h2>
+          <p>The verified badge is <b>not self-declared</b>. A platform admin checks the organisation before the badge is given: trade licence or registration for an SME or NGO, an institution letter for a university, and a working contact person. The badge means &ldquo;identity checked by admin&rdquo;; profiles without it are labelled &ldquo;Not verified&rdquo; just as clearly, and verification is worth 15 of the 100 match-score points.</p>
+          <p>Delivery confirmation is the second trust layer: a request is accepted by both partners, delivery is confirmed by each side, and the record plus reviews stay on the profile. In this demo preview, badges, reliability values and confirmations are simulated — no real admin check has taken place.</p>
+        </section>
+        <section class="doc-sec" id="doc-features">
+          <h2>Working Features</h2>
+          <ul>
+            <li>Home page with one story: hero, proof strip, the four core features, one demo circle example, and a final call to action — no duplicate sections.</li>
+            <li>Services mega menu in the navbar (hover, click or keyboard on desktop; accordion on mobile) linking every resource, organisation type and location straight into the filtered directory or board.</li>
+            <li>Partner directory with search, type / resource / location filters, and sorting by match score.</li>
+            <li>Partner profile view with a proposed exchange and a simulated request.</li>
+            <li>Have / Need exchange board with supply–demand summary and filters.</li>
+            <li>Circle Finder with real 3-way matching logic, score breakdown, alternative circles, and loading / no-match / error / success states.</li>
+            <li>Illustrative photos on partner and feature cards — stock-style demo images only; the people pictured are not real partners and every organisation remains fictional.</li>
+
+            <li>Four core features front-loaded on the home page: Have / Need post, transparent match score (category 40, location 20, date 15, verification 15, reliability 10), Circle Finder, and delivery confirmation. Partner directory, request &amp; booking, trust profiles, demo login / dashboard and Impact &amp; SDG 17.16 support them.</li>
+            <li>Demo login system: browsing is free; login is required only to collaborate, book a service, or post a Have / Need listing. Login / Register includes Continue with Google (simulated account chooser), email sign-up, validation, and a dashboard with profile, trust, reviews, requests, bookings and listing management.</li>
+            <li>Responsive layout for desktop and mobile, with smooth scrolling and reduced-motion support.</li>
+          </ul>
+        </section>
+        <section class="doc-sec" id="doc-limits">
+          <h2>Limitations</h2>
+          <p>Demo data only. This preview has no backend or database: demo login, Google sign-in, requests, bookings, listings, delivery confirmations and reviews are simulated in the browser tab and are not stored or sent anywhere. Exact category matches only, so every found circle gets the full 40. Admin-verification badges and reliability values are invented for the demo — no real admin check exists yet. No real messaging or agreements.</p>
+          <p>Partnership requests are simulated in the browser and are not sent anywhere. Availability dates and match scores in the directory are illustrative demo values.</p>
+        </section>
+        <section class="doc-sec" id="doc-data">
+          <h2>Simulated Data Disclosure</h2>
+          <p>All eight organisations in this demo are <b>fictional</b>: Demo Softworks, Sample City University, Example Care Foundation, Mock Crafts Ltd, Demo Trade Link Ltd, Sample Startup Studio, Example Youth Network and Example Creator Collective. No real organisation, person, or contact detail is shown anywhere in the app.</p>
+          <p>Verification badges, reliability values, availability dates and match scores are invented for demonstration and are labelled as simulated demo data on every page.</p>
+        </section>
+
+        <section class="doc-sec" id="doc-ai">
+          <h2>AI &amp; Third-Party Disclosure</h2>
+          <p>Capacity Orbit was built with AI assistance, disclosed openly here so judges can see exactly where the tools helped and where the team decided.</p>
+          <ul style="margin-top:6px">
+            <li><b>AI tool used:</b> Muse (Meta AI assistant) — used during planning and for this interactive preview.</li>
+            <li><b>What AI contributed:</b> design drafts and layout options, headline and copy suggestions, frontend code for this preview (pages, Circle Finder matching logic, match-score breakdown, demo login/dashboard flow), and documentation drafting.</li>
+            <li><b>What the team decided and built:</b> the problem and concept (SME as main user, University + NGO as partners, three-way zero-money circle), the choice of Domain C and SDG target 17.16, the Have / Need resource categories, the match-score weights (40 / 20 / 15 / 15 / 10), the fictional demo organisations, and every product decision, review and correction along the way.</li>
+            <li><b>Third-party assets:</b> Plus Jakarta Sans typeface (Google Fonts); the Capacity Orbit logo supplied by the team; illustrative stock-style demo photos — the people pictured are not real partners and every organisation in the demo is fictional. No paid APIs, no external database and no real user data are used in this preview.</li>
+          </ul>
+          <div class="callout navy"><b>Honesty note:</b> this page is a team-review preview with simulated data. If the submitted build uses any additional tool or asset, the team will add it to this list before submission — nothing is claimed here that was not actually used.</div>
+        </section>
+        <section class="doc-sec" id="doc-team">
+          <h2>Team</h2>
+          <div class="team-grid">
+            <div class="team-card"><span class="ava" style="background:#14277e">R</span><b>Rohit</b><span>Team Leader</span><p>Team coordination and submission.</p></div>
+            <div class="team-card"><span class="ava" style="background:#6d00c2">K</span><b>Khairun</b><span>Team Member</span><p>Product direction and design review.</p></div>
+            <div class="team-card"><span class="ava" style="background:#0a1f6e">S</span><b>Sanjida</b><span>Team Member</span><p>Concept, categories and score weights — decided together by all three.</p></div>
+          </div>
+        </section>
+        <section class="doc-sec" id="doc-setup">
+          <h2>Setup</h2>
+
+          <p>Capacity Orbit is a frontend-only static web app in this preview — demo login is simulated in the browser, with no backend or database. Demo login for judges: <code>demo@capacityorbit.example</code> / <code>demo1234</code> (or Continue with Google → choose a demo account). To run this preview:</p>
+
+          <ul>
+            <li>Clone or download the project repository.</li>
+            <li>Open <code>index.html</code> in a browser, or serve the folder with any static file server.</li>
+            <li>No build step or API key is required; browsing needs no account, and the demo login above unlocks collaboration actions. All demo data is included in the page.</li>
+          </ul>
+          <div class="callout navy">Version check: the live site, the public repository (exact commit) and the demo video must all show this same version of the app.</div>
+        </section>
+        <section class="doc-sec" id="doc-sustain">
+
+          <h2>Sustainability — Who Pays?</h2>
+          <p><b>Partners never pay each other, and a circle has no fee: ৳0.</b> In a live version, the platform's own running costs (hosting and admin verification) would be covered by institutional or grant sponsorship — not by charging SMEs, universities or NGOs for a swap.</p>
+        </section>
+        <section class="doc-sec" id="doc-terms">
+          <h2>Terms</h2>
+          <p>This is a simulated demo for the SEU CS Spark 2026 preliminary round. All organisations, listings, scores, badges and dates are fictional; nothing here is a real offer, agreement or booking. Browsing is free. A demo login only unlocks simulated collaboration actions in this browser tab — no request is sent to any real organisation.</p>
+        </section>
+        <section class="doc-sec" id="doc-privacy">
+          <h2>Privacy</h2>
+          <p>This preview collects and stores nothing: there is no backend or database, demo login and Google sign-in are simulated, and anything typed stays in the browser tab. Do not enter a real password. A live version would need a real privacy policy before collecting any account data.</p>
+        </section>
+        <section class="doc-sec" id="doc-contact">
+          <h2>Contact</h2>
+          <p>Team: Rohit (leader), Khairun and Sanjida. Demo contact shown in the app: <code>demo@capacityorbit.example</code> — a simulated address for the hackathon preview, not a monitored inbox.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-login">
+  <div class="wrap auth-wrap">
+    <a class="back-link" href="#home">← Back to Home</a>
+    <div class="auth-shell">
+      <aside class="auth-visual" aria-label="Why login to Capacity Orbit">
+        <div class="auth-visual-photo"><img src="assets/images/img-10.jpg" alt="Partner organisations planning together around a table (illustrative demo photo)"><span>SIMULATED DEMO LOGIN</span></div>
+        <h1>Browse free.<br><span>Login to collaborate.</span></h1>
+        <p>Anyone can explore partners, resources and circles. An account is only needed to send a request, book an exchange, or list your organisation’s capacity.</p>
+        <ul class="auth-perks">
+          <li><span class="check-ico" aria-hidden="true"><img src="assets/images/img-15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b>Request &amp; booking</b><small>Send circle requests and choose exchange dates</small></div></li>
+          <li><span class="check-ico" aria-hidden="true"><img src="assets/images/img-16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b>Your dashboard</b><small>Track listings, bookings, trust score and reviews</small></div></li>
+          <li><span class="check-ico" aria-hidden="true"><img src="assets/images/img-17.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b>Zero money, always</b><small>Login never asks for payment — swaps stay ৳0</small></div></li>
+        </ul>
+        <div class="auth-demo-note"><b>Demo account for judges</b><span>demo@capacityorbit.example · demo1234</span><button type="button" id="fillDemoBtn">Fill demo login</button></div>
+      </aside>
+
+      <section class="auth-card" aria-labelledby="authTitle">
+        <div class="auth-tabs" role="tablist" aria-label="Login or create account">
+          <button type="button" role="tab" id="tabLogin" aria-selected="true" data-auth-tab="login">Login</button>
+          <button type="button" role="tab" id="tabRegister" aria-selected="false" data-auth-tab="register">Register</button>
+        </div>
+        <div id="authLoginPanel">
+          <h2 id="authTitle">Welcome back</h2>
+          <p class="auth-sub">Login to collaborate, book a service, or open your dashboard.</p>
+          <button type="button" class="google-btn" id="googleLoginBtn">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+            Continue with Google
+          </button>
+          <div class="auth-divider"><span>or login with email</span></div>
+          <form id="loginForm" novalidate>
+            <div class="field"><label for="loginEmail">EMAIL ADDRESS</label><div class="input-icon"><input id="loginEmail" type="email" autocomplete="email" placeholder="you@organisation.org"></div></div>
+            <div class="field"><label for="loginPassword">PASSWORD</label><div class="input-icon"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="show-pass" data-show-pass="loginPassword" aria-label="Show password">Show</button></div></div>
+            <div class="auth-row"><button type="button" class="text-btn" id="forgotBtn">Forgot password?</button><span class="auth-safe">Demo only — nothing is stored</span></div>
+            <div class="form-error" id="loginError" role="alert"></div>
+            <button class="btn btn-primary auth-submit" type="submit">Login &amp; Open Dashboard →</button>
+          </form>
+          <p class="auth-switch">New to Capacity Orbit?<button type="button" data-auth-tab="register">Create an account</button></p>
+        </div>
+        <div id="authRegisterPanel" hidden>
+          <h2>Create your account</h2>
+          <p class="auth-sub">Register your organisation or yourself, then list a Have / Need and start collaborating.</p>
+          <button type="button" class="google-btn" id="googleRegisterBtn">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+            Continue with Google
+          </button>
+          <div class="auth-divider"><span>or sign up with email</span></div>
+          <form id="registerForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="regName">YOUR NAME</label><div class="input-icon"><input id="regName" type="text" autocomplete="name" placeholder="Full name"></div></div>
+              <div class="field"><label for="regOrg">ORGANISATION NAME</label><div class="input-icon"><input id="regOrg" type="text" autocomplete="organization" placeholder="Organisation name"></div></div>
+              <div class="field"><label for="regType">ORGANISATION TYPE</label><select id="regType"><option>SME</option><option>University</option><option>NGO</option><option>Startup</option><option>Content Creator</option><option>Individual / User</option></select></div>
+              <div class="field"><label for="regCity">CITY</label><select id="regCity"><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option></select></div>
+              <div class="field full"><label for="regEmail">EMAIL ADDRESS</label><div class="input-icon"><input id="regEmail" type="email" autocomplete="email" placeholder="you@organisation.org"></div></div>
+              <div class="field full"><label for="regPassword">CREATE PASSWORD</label><div class="input-icon"><input id="regPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" class="show-pass" data-show-pass="regPassword" aria-label="Show password">Show</button></div>
+              <div class="pass-meter" aria-hidden="true"><i id="passMeterBar"></i></div><small class="pass-hint" id="passHint">Use 6+ characters for this demo.</small></div>
+            </div>
+            <div class="form-error" id="registerError" role="alert"></div>
+            <button class="btn btn-primary auth-submit" type="submit">Sign Up &amp; Open Dashboard →</button>
+          </form>
+          <p class="auth-switch">Already have an account?<button type="button" data-auth-tab="login">Login</button></p>
+        </div>
+        <div class="google-chooser" id="googleChooser" hidden>
+          <button type="button" class="chooser-back" id="googleChooserBack">← Back</button>
+          <div class="chooser-g" aria-hidden="true">G</div>
+          <h3>Choose a demo Google account</h3>
+          <p>This preview simulates Google sign-in. No real Google account is accessed.</p>
+
+          <button type="button" class="chooser-account" data-google-account="Demo Softworks|SME|demo@capacityorbit.example"><span class="chooser-ava img-ico"><img src="assets/images/img-20.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span><b>Demo Softworks</b><small>demo@capacityorbit.example · SME</small></span><em>›</em></button>
+
+          <button type="button" class="chooser-account" data-google-account="Example Care Foundation|NGO|care@capacityorbit.example"><span class="chooser-ava img-ico"><img src="assets/images/img-01.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span><b>Example Care Foundation</b><small>care@capacityorbit.example · NGO</small></span><em>›</em></button>
+          <button type="button" class="chooser-account" data-google-account="Sample City University|University|university@capacityorbit.example"><span class="chooser-ava img-ico"><img src="assets/images/img-02.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span><b>Sample City University</b><small>university@capacityorbit.example · University</small></span><em>›</em></button>
+        </div>
+        <p class="auth-legal">Simulated demo login for the hackathon preview. No real account, password or Google data is collected or stored.</p>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-dashboard">
+  <div class="wrap dash-wrap">
+    <a class="back-link" href="#home">← Back to Home</a>
+    <span class="chip sim">SIMULATED DEMO DASHBOARD — DATA LIVES ONLY IN THIS TAB</span>
+    <div class="dash-hero">
+      <div class="dash-profile">
+        <span class="dash-ava" id="dashAvatar">DS</span>
+        <div><p class="dash-hello">Welcome back,</p><h1 id="dashOrgName">Demo Softworks</h1><p id="dashMeta">SME · Dhaka · demo@capacityorbit.example</p>
+        <div class="dash-badges"><span class="verified yes">Admin-verified (demo)</span><span class="dash-trust">Trust score <b id="dashTrust">9.0 / 10</b></span></div></div>
+      </div>
+      <div class="dash-hero-actions">
+
+        <a class="btn btn-primary btn-sm" href="#circle-finder">Find a Circle →</a>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+    <div class="dash-stats">
+      <article><span class="icon-tile img-ico"><img src="assets/images/img-06.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b id="statCircles">1</b><small>Active demo circle</small></div></article>
+      <article><span class="icon-tile img-ico"><img src="assets/images/img-07.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b id="statRequests">2</b><small>Requests &amp; bookings</small></div></article>
+      <article><span class="icon-tile img-ico"><img src="assets/images/img-10.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b id="statListings">1</b><small>Your Have / Need listing</small></div></article>
+      <article><span class="icon-tile img-ico"><img src="assets/images/img-14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b>4.9</b><small>Simulated partner rating</small></div></article>
+    </div>
+
+    <div class="dash-grid">
+      <section class="panel dash-panel" aria-labelledby="dashListTitle">
+        <h2 id="dashListTitle">Your Have / Need Listing</h2>
+        <p class="hint">Update what you can give and what you need. Saving adds it to the exchange board in this demo session.</p>
+
+        <form id="listingForm">
+          <div class="form-grid">
+            <div class="field"><label for="listHave">I HAVE — CAN GIVE</label><select id="listHave"></select></div>
+            <div class="field"><label for="listNeed">I NEED — LOOKING FOR</label><select id="listNeed"></select></div>
+            <div class="field"><label for="listCity">CITY</label><select id="listCity"><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option></select></div>
+            <div class="field"><label for="listDate">AVAILABLE DATE</label><input id="listDate" type="date" value="2027-01-10"></div>
+          </div>
+          <div class="form-error" id="listingError" role="alert"></div>
+          <div class="success-box" id="listingSuccess"></div>
+          <button class="btn btn-navy" type="submit" style="width:100%;margin-top:18px">Save Listing to Board</button>
+        </form>
+        <div class="dash-current" id="dashCurrentListing"></div>
+
+      </section>
+
+      <section class="panel dash-panel" aria-labelledby="dashReqTitle">
+        <div class="dash-panel-head"><div><h2 id="dashReqTitle">Requests &amp; Bookings</h2><p class="hint" style="margin-bottom:0">Simulated collaboration requests and exchange bookings.</p></div><a class="btn btn-outline btn-sm" href="#partners">Find Partners</a></div>
+        <div class="request-list" id="requestList"></div>
+      </section>
+      <section class="panel dash-panel" aria-labelledby="dashTrustTitle">
+        <h2 id="dashTrustTitle">Profile, Trust &amp; Reviews</h2>
+        <p class="hint">How partners see you before they accept a circle. All values are simulated demo data.</p>
+        <div class="trust-meter"><div><span>Verification</span><b>Admin-verified (demo)</b></div><div class="relbar"><i style="width:100%"></i></div></div>
+        <div class="trust-meter"><div><span>Reliability</span><b id="trustReliability">9.0 / 10</b></div><div class="relbar"><i style="width:90%"></i></div></div>
+        <div class="trust-meter"><div><span>Response rate</span><b>96% (simulated)</b></div><div class="relbar"><i style="width:96%"></i></div></div>
+        <div class="review-list">
+          <article><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Clear Have / Need, confirmed the date fast, and the circle closed without any payment.”</p><small>Sample City University · Simulated review</small></article>
+          <article><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The match-score breakdown made it easy to explain the partnership to our team.”</p><small>Example Care Foundation · Simulated review</small></article>
+        </div>
+      </section>
+      <section class="panel dash-panel dash-next" aria-labelledby="dashNextTitle">
+        <span class="chip"><span class="dot"></span>NEXT BEST ACTION</span>
+        <h2 id="dashNextTitle">Close your next circle</h2>
+        <p class="hint">Based on your listing, Circle Finder can check every demo partner pair for a complete three-way loop.</p>
+        <div class="dash-next-flow" id="dashNextFlow"></div>
+        <button type="button" class="btn btn-primary" id="dashFindBtn" style="width:100%">Run Circle Finder →</button>
+        <a class="btn btn-outline" href="#impact" style="width:100%;margin-top:10px">See Your SDG 17.16 Impact</a>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-impact">
+  <div class="wrap">
+    <div class="docs-hero impact-hero">
+      <div>
+        <a class="back-link" href="#home">← Back to Home</a>
+        <span class="chip sim">SIMULATED DEMO DATA — ALL ORGANISATIONS ARE FICTIONAL</span>
+        <h1>Impact &amp;<br><span>SDG 17.16</span></h1>
+        <p>Capacity Orbit is built for <b>SDG 17: Partnerships for the Goals</b>, target <b>17.16</b> — multi-stakeholder partnerships that share knowledge, expertise and resources.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#circle-finder">Create a Circle →</a><a class="btn btn-outline" href="#docs" data-doc="doc-sdg">Read the SDG Note</a></div>
+      </div>
+      <div>
+        <div class="impact-photo"><img src="assets/images/img-15.jpg" alt="Community partners joining hands in a shared programme (illustrative demo photo)"><span>ILLUSTRATIVE DEMO PHOTO</span></div>
+        <div class="docs-tiles">
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>8 Demo Partners</div>
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-17.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>3-Way Circles</div>
+
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-20.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>৳0 Money Needed</div>
+          <div><span class="icon-tile img-ico"><img src="assets/images/img-01.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>SDG Target 17.16</div>
+        </div>
+      </div>
+    </div>
+    <section class="block" style="padding-top:34px">
+      <div class="stats-grid impact-stats">
+        <div><div class="num" style="color:#14277e">8</div><div class="lbl">Fictional demo organisations</div></div>
+        <div><div class="num" style="color:#6d00c2">5</div><div class="lbl">Organisation types: SME, Startup, Content Creator, University, NGO</div></div>
+        <div><div class="num" style="color:#0a1f6e">7</div><div class="lbl">Resource categories</div></div>
+        <div><div class="num" style="color:#001450">৳0</div><div class="lbl">Cash needed per circle</div></div>
+      </div>
+      <p class="stats-note">SIMULATED DEMO DATA — NOT REAL-WORLD IMPACT RESULTS</p>
+    </section>
+    <section class="block" style="padding-top:6px">
+      <div class="sec-head"><span class="chip"><span class="dot"></span>HOW IMPACT IS CREATED</span><h2>Idle capacity becomes partnership value</h2><p>Every completed circle turns three unused resources into three met needs — without a budget line.</p></div>
+      <div class="impact-flow">
+        <article><span class="impact-step">1</span><img src="assets/images/img-02.png" alt="SME team sharing an internship slot (illustrative demo photo)" loading="lazy"><h3>SME gives opportunity</h3><p>Demo Softworks shares an internship slot with university students.</p></article>
+        <span class="impact-arrow" aria-hidden="true">→</span>
+        <article><span class="impact-step">2</span><img src="assets/images/img-06.jpg" alt="University computer lab / facility shared with an NGO (illustrative demo photo)" loading="lazy"><h3>University shares space</h3><p>Sample City University opens its computer lab / facility to a community programme.</p></article>
+        <span class="impact-arrow" aria-hidden="true">→</span>
+        <article><span class="impact-step">3</span><img src="assets/images/img-07.jpg" alt="NGO trainer building staff skills (illustrative demo photo)" loading="lazy"><h3>NGO builds skills</h3><p>Example Care Foundation returns staff training to the SME. Loop closed.</p></article>
+
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:6px">
+
+      <div class="impact-grid">
+        <div class="panel">
+          <h2>Demo resource flow</h2><p class="hint">Have / Need counts counted from the eight fictional demo listings.</p>
+          <div id="impactBars"></div>
+        </div>
+        <div class="panel">
+          <h2>What 17.16 means here</h2><p class="hint">One declared target, represented directly in the product:</p>
+          <ul class="impact-checks">
+            <li><span class="check-ico" aria-hidden="true"><img src="assets/images/img-14.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b>Multi-stakeholder</b><small>SME, Startup, Content Creator, University and NGO partners in one network</small></div></li>
+            <li><span class="check-ico" aria-hidden="true"><img src="assets/images/img-15.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b>Knowledge &amp; resources shared</b><small>Training, mentors, labs, equipment and promotion move to where they are needed</small></div></li>
+            <li><span class="check-ico" aria-hidden="true"><img src="assets/images/img-16.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b>Partnership before funding</b><small>Organisations collaborate first; money is not the gatekeeper</small></div></li>
+            <li><span class="check-ico" aria-hidden="true"><img src="assets/images/img-17.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><div><b>Transparent matching</b><small>Category 40 · Location 20 · Date 15 · Verification 15 · Reliability 10</small></div></li>
+          </ul>
+          <a class="btn btn-navy" href="#have-need" style="width:100%">See the Exchange Board</a>
+
+        </div>
+      </div>
+      <div class="cta" style="margin-top:34px"><div><h2>Your spare capacity is someone’s missing piece.</h2><p>Browse free, login only when you are ready to collaborate.</p></div><a class="btn btn-primary" href="#login">Login / Register →</a></div>
+    </section>
+  </div>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="foot-brand" href="#home" aria-label="Capacity Orbit — home">
+        <span class="foot-icon"><img src="assets/images/img-05.png" alt="Capacity Orbit logo: three people inside an orbit ring"></span>
+        <span><span class="foot-word">Capacity <span>Orbit</span></span></span>
+      </a>
+      <p class="muted" style="line-height:1.65;font-size:14.5px;max-width:320px;margin:18px 0 0">Three organisations, one swap circle, zero money. Built for SDG 17, target 17.16.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="#have-need">Have / Need</a></li>
+        <li><a href="#circle-finder">Circle Finder</a></li>
+        <li><a href="#impact">Impact &amp; SDG 17.16</a></li>
+        <li><a href="#login">Login / Register</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#docs">Docs</a></li>
+      </ul>
+
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="#docs" data-doc="doc-sdg">SDG 17.16</a></li>
+        <li><a href="#docs" data-doc="doc-problem">Problem</a></li>
+        <li><a href="#docs" data-doc="doc-problem">Solution</a></li>
+        <li><a href="#docs" data-doc="doc-score">Match Score</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Team</h4>
+      <ul>
+        <li><span>Rohit (Leader)</span></li>
+        <li><span>Khairun</span></li>
+        <li><span>Sanjida</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Disclosure</h4>
+      <ul>
+        <li><a href="#docs" data-doc="doc-data">Simulated demo data</a></li>
+        <li><a href="#docs" data-doc="doc-ai">AI disclosure</a></li>
+        <li><a href="#docs" data-doc="doc-limits">Limitations</a></li>
+        <li><a href="#docs" data-doc="doc-terms">Terms</a></li>
+        <li><a href="#docs" data-doc="doc-privacy">Privacy</a></li>
+        <li><a href="#docs" data-doc="doc-contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>Capacity Orbit · SDG 17 · Simulated demo data</span>
+    <span>Partners pay ৳0 — running costs would be sponsor/grant covered, never partner fees.</span>
+  </div>
+</footer>
+
+
+<nav class="tabbar" aria-label="App navigation">
+  <a href="#home" data-nav="home"><span class="tab-ico" aria-hidden="true"><img src="assets/images/img-18.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Home<span class="tab-dot"></span></a>
+  <a href="#partners" data-nav="partners"><span class="tab-ico" aria-hidden="true"><img src="assets/images/img-20.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Partners<span class="tab-dot"></span></a>
+  <a href="#have-need" data-nav="have-need"><span class="tab-ico" aria-hidden="true"><img src="assets/images/img-01.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Have/Need<span class="tab-dot"></span></a>
+  <a href="#circle-finder" data-nav="circle-finder"><span class="tab-ico" aria-hidden="true"><img src="assets/images/img-02.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Finder<span class="tab-dot"></span></a>
+  <a href="#impact" data-nav="impact"><span class="tab-ico" aria-hidden="true"><img src="assets/images/img-07.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>Impact<span class="tab-dot"></span></a>
+  <a href="#login" data-nav="login" id="tabAuthLink"><span class="tab-ico" aria-hidden="true"><img src="assets/images/img-09.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span id="tabAuthLabel">Login</span><span class="tab-dot"></span></a>
+</nav>
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modalCard"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
