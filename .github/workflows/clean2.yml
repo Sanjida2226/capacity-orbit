@@ -1,0 +1,40 @@
+name: Clean fix
+on:
+  push:
+    paths: ['.github/workflows/clean2.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re, pathlib
+          hd={'img-04':'photo-1522071820081-009f0129c71c','img-11':'photo-1524178232363-1fb2b075b655','img-12':'photo-1488521787991-ed7bbaae773c','img-16':'photo-1497366216548-37526070297c','img-10':'photo-1522202176988-66273c2fd55f','img-15':'photo-1552664730-d307ca884978','img-20':'photo-1517245386807-bb43f82c33c4'}
+          for p in pathlib.Path('.').rglob('*.html'):
+              s=p.read_text(errors='ignore')
+              for k,v in hd.items():
+                  s=s.replace('assets/images/'+k+'.jpg','https://images.unsplash.com/'+v+'?auto=format&fit=crop&w=2400&q=90')
+              p.write_text(s)
+          p=pathlib.Path('home.html'); s=p.read_text()
+          s=re.sub(r'<p class="sub">.*?</p>','<p class="sub">SMEs give what they can spare. A university and an NGO complete the circle. No cash needed.</p>',s,count=1,flags=re.S)
+          s=re.sub(r'<a class="btn btn-outline"[^>]*>.*?</a>','',s,flags=re.S)
+          s=re.sub(r'<div class="trust">.*?</div>\s*</div>','</div>',s,count=1,flags=re.S)
+          s=re.sub(r'<button[^>]*>(?:(?!</button>).)*?(?:Post Have / Need|Start a Request).*?</button>','',s,flags=re.S)
+          s=re.sub(r'Everything else supports these four\..*?collaborate\.','',s,flags=re.S)
+          s=s.replace('An SME posts one resource it can give — an internship slot, a mentor, market reach — and one it needs back. Capacity Orbit pairs the two sides into one circle.','Post what you can give, and what you need back.')
+          s=s.replace('A two-way swap often fails — neither side wants what the other offers. Circle Finder adds the third partner who closes the loop, then shows the full path.','We add the third partner who closes the loop.')
+          p.write_text(s)
+          css=pathlib.Path('css/clean.css'); c=css.read_text()
+          c+='\n/* Extra clean-up: hide clutter, keep one clear action */\n.trust,.hero-demo-label{display:none!important}.sub{font-size:1.15rem!important;line-height:1.65!important;max-width:56ch}.hero-art,.hero-media{border-radius:24px!important;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}.hero-art img,.hero-media img{object-fit:cover!important;aspect-ratio:16/9;width:100%}[class*=banner]{display:none!important}\n'
+          css.write_text(c)
+          print('fixed')
+          PY
+          rm -rf .github/workflows/clean2.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git status --short
+          git commit -m "Clean fix: HD images, shorter hero, fewer buttons"
+          git push
